@@ -23,7 +23,7 @@ export function ShellChrome({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#f7f7f8]">
+    <div className="flex h-screen overflow-hidden bg-surface">
       <Sidebar adminName={adminName} avatarUrl={avatarUrl} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="flex h-full min-w-0 flex-1 flex-col overflow-y-auto">
         <TopBar title={title} backHref={backHref} notifications={notifications} onMenuClick={() => setSidebarOpen(true)} />

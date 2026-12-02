@@ -40,7 +40,7 @@ export function ModerationToolbar({
         Approve All
       </button>
 
-      <label className="flex h-[39px] flex-1 min-w-[180px] items-center gap-2 rounded-[10px] border border-[#ececed] px-[10px]">
+      <label className="flex h-[39px] flex-1 min-w-[180px] items-center gap-2 rounded-[10px] border border-hairline px-[10px]">
         <Search size={16} className="shrink-0 text-black/60" />
         <input
           type="search"

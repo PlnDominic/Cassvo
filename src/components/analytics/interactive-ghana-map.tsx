@@ -45,7 +45,7 @@ export function InteractiveGhanaMap({
   if (markers.length === 0) {
     return (
       <div
-        className="flex w-full items-center justify-center rounded-[9px] bg-[#f7f7f8] text-sm text-[#939393]"
+        className="flex w-full items-center justify-center rounded-[9px] bg-surface text-sm text-muted"
         style={{ height }}
       >
         No business locations yet.
@@ -85,8 +85,8 @@ export function InteractiveGhanaMap({
             <Popup>
               <div className="flex min-w-[180px] flex-col gap-2 text-sm">
                 <div>
-                  <p className="font-medium text-[#060606]">{marker.name}</p>
-                  <p className="text-xs text-[#606060]">
+                  <p className="font-medium text-ink">{marker.name}</p>
+                  <p className="text-xs text-ink-soft">
                     {marker.businessCount} business{marker.businessCount === 1 ? "" : "es"} ·{" "}
                     {marker.reviewCount} review{marker.reviewCount === 1 ? "" : "s"}
                     {marker.averageRating !== null && (
@@ -97,18 +97,18 @@ export function InteractiveGhanaMap({
                     )}
                   </p>
                 </div>
-                <div className="flex flex-col gap-1 border-t border-[#ececed] pt-2">
+                <div className="flex flex-col gap-1 border-t border-hairline pt-2">
                   {marker.businesses.slice(0, 5).map((b) => (
                     <Link
                       key={b.id}
                       href={`/businesses/${b.id}`}
-                      className="truncate text-xs font-medium text-[#060606] hover:text-brand-red"
+                      className="truncate text-xs font-medium text-ink hover:text-brand-red"
                     >
-                      {b.name} <span className="text-[#939393]">· {b.category}</span>
+                      {b.name} <span className="text-muted">· {b.category}</span>
                     </Link>
                   ))}
                   {marker.businessCount > marker.businesses.length && (
-                    <span className="text-xs text-[#939393]">
+                    <span className="text-xs text-muted">
                       +{marker.businessCount - marker.businesses.length} more
                     </span>
                   )}

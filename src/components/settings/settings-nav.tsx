@@ -26,10 +26,10 @@ export function SettingsNav({
             type="button"
             onClick={() => onChange(item.key)}
             className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium ${
-              isActive ? "bg-brand-red text-white" : "text-[#060606] hover:bg-[#f7f7f8]"
+              isActive ? "bg-brand-red text-white" : "text-ink hover:bg-surface"
             }`}
           >
-            <item.icon size={16} className={isActive ? "text-white" : "text-[#939393]"} />
+            <item.icon size={16} className={isActive ? "text-white" : "text-muted"} />
             {item.label}
           </button>
         );

@@ -20,17 +20,17 @@ export function AdminUsersTable({
 }) {
   if (admins.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[#ececed] p-8 text-center text-sm text-[#939393]">
+      <div className="rounded-xl border border-dashed border-hairline p-8 text-center text-sm text-muted">
         No admin users yet. Invite one below.
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-[#ececed]">
+    <div className="overflow-x-auto rounded-xl border border-hairline">
       <table className="w-full min-w-[640px] text-sm">
         <thead>
-          <tr className="border-b border-[#ececed] text-left text-sm text-[#060606]">
+          <tr className="border-b border-hairline text-left text-sm text-ink">
             <th className="px-4 py-3 font-medium">Admin</th>
             <th className="px-4 py-3 font-medium">Role</th>
             <th className="px-4 py-3 font-medium">Status</th>
@@ -40,21 +40,21 @@ export function AdminUsersTable({
         </thead>
         <tbody>
           {admins.map((admin) => (
-            <tr key={admin.id} className="border-b border-[#ececed] last:border-b-0">
+            <tr key={admin.id} className="border-b border-hairline last:border-b-0">
               <td className="px-4 py-3">
                 <div className="flex items-center gap-3">
                   <Avatar name={admin.name} size={36} />
                   <div>
-                    <p className="font-medium text-[#060606]">{admin.name}</p>
-                    <p className="text-xs text-[#939393]">{admin.email}</p>
+                    <p className="font-medium text-ink">{admin.name}</p>
+                    <p className="text-xs text-muted">{admin.email}</p>
                   </div>
                 </div>
               </td>
-              <td className="px-4 py-3 text-[#606060]">{admin.role}</td>
+              <td className="px-4 py-3 text-ink-soft">{admin.role}</td>
               <td className="px-4 py-3">
                 <Badge variant={admin.active ? "green" : "red"}>{admin.active ? "Active" : "Inactive"}</Badge>
               </td>
-              <td className="px-4 py-3 text-[#939393]">{admin.lastActive}</td>
+              <td className="px-4 py-3 text-muted">{admin.lastActive}</td>
               {!readOnly && (
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">

@@ -24,8 +24,8 @@ export function NotificationsSection({ initial }: { initial: NotificationSetting
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-sm font-medium text-[#060606]">Notification Settings</p>
-        <p className="text-xs text-[#939393]">Choose which events appear on the Notifications page</p>
+        <p className="text-sm font-medium text-ink">Notification Settings</p>
+        <p className="text-xs text-muted">Choose which events appear on the Notifications page</p>
       </div>
 
       <ToggleCard title="Notify Me About">

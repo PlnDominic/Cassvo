@@ -59,7 +59,7 @@ export default async function UserProfilePage({ params }: { params: Promise<{ id
             photos={<PhotosTab photos={photos} />}
             reports={<ReportsTab reports={reports} />}
             collections={
-              <p className="rounded-2xl bg-white p-6 text-center text-sm text-[#939393]">No collections yet.</p>
+              <p className="rounded-2xl bg-white p-6 text-center text-sm text-muted">No collections yet.</p>
             }
           />
           <AdminActionsCard userName={member.name} />

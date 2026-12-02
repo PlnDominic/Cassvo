@@ -53,14 +53,14 @@ export function BusinessesToolbar({
       <div className="flex items-center gap-3">
         <Link
           href="/businesses/drafts"
-          className="rounded-xl bg-[#f2f2f3] px-5 py-2.5 text-sm font-medium text-[#939393] hover:text-[#060606]"
+          className="rounded-xl bg-surface-alt px-5 py-2.5 text-sm font-medium text-muted hover:text-ink"
         >
           Drafts
         </Link>
         {viewerIsAdmin && (
           <Link
             href="/businesses/batch-upload"
-            className="flex items-center gap-2 rounded-xl bg-[#f2f2f3] px-5 py-2.5 text-sm font-medium text-[#606060] hover:bg-[#ececed]"
+            className="flex items-center gap-2 rounded-xl bg-surface-alt px-5 py-2.5 text-sm font-medium text-ink-soft hover:bg-hairline"
           >
             <ImagePlus size={16} />
             Batch Upload

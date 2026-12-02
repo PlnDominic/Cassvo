@@ -152,13 +152,13 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
           if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
         }}
         className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-12 text-center transition-colors ${
-          dragOver ? "border-brand-red bg-brand-red/5" : "border-[#ececed] bg-white"
+          dragOver ? "border-brand-red bg-brand-red/5" : "border-hairline bg-white"
         }`}
       >
-        <UploadCloud size={32} className="text-[#939393]" />
+        <UploadCloud size={32} className="text-muted" />
         <div>
-          <p className="text-sm font-medium text-[#060606]">Drop up to {MAX_FILES} photos here</p>
-          <p className="mt-1 text-xs text-[#939393]">
+          <p className="text-sm font-medium text-ink">Drop up to {MAX_FILES} photos here</p>
+          <p className="mt-1 text-xs text-muted">
             Name each file to match the business it belongs to - e.g. <code>Aura Street Café.jpg</code>. Spacing,
             capitalization, and punctuation don&apos;t need to match exactly.
           </p>
@@ -177,7 +177,7 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="rounded-xl bg-[#f2f2f3] px-5 py-2.5 text-sm font-medium text-[#060606] hover:bg-[#ececed]"
+          className="rounded-xl bg-surface-alt px-5 py-2.5 text-sm font-medium text-ink hover:bg-hairline"
         >
           Browse Files
         </button>
@@ -186,12 +186,12 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
       {items.length > 0 && (
         <div className="rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)] sm:p-8">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-[#060606]">
+            <p className="text-sm font-medium text-ink">
               {items.length} file{items.length === 1 ? "" : "s"} - {matched.length} matched, {unmatched.length} need attention
               {savedCount > 0 && `, ${savedCount} saved`}
             </p>
             <div className="flex items-center gap-3">
-              <button type="button" onClick={clearAll} className="text-xs font-medium text-[#939393] hover:text-[#060606]">
+              <button type="button" onClick={clearAll} className="text-xs font-medium text-muted hover:text-ink">
                 Clear all
               </button>
               <button
@@ -208,16 +208,16 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
 
           <div className="flex flex-col gap-2">
             {items.map((item) => (
-              <div key={item.id} className="flex items-center gap-3 rounded-xl border border-[#ececed] p-3">
+              <div key={item.id} className="flex items-center gap-3 rounded-xl border border-hairline p-3">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
                 <img src={item.preview} alt="" className="size-12 shrink-0 rounded-lg object-cover" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-[#060606]">{item.file.name}</p>
+                  <p className="truncate text-sm font-medium text-ink">{item.file.name}</p>
                   {item.match.kind === "matched" && (
                     <p className="truncate text-xs text-emerald-600">→ {item.match.business.name}</p>
                   )}
                   {item.match.kind === "unmatched" && (
-                    <p className="text-xs text-[#939393]">No matching business - rename to match its name</p>
+                    <p className="text-xs text-muted">No matching business - rename to match its name</p>
                   )}
                   {item.match.kind === "ambiguous" && (
                     <p className="truncate text-xs text-amber-600">
@@ -227,7 +227,7 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
                 </div>
 
                 <div className="flex shrink-0 items-center gap-3">
-                  {item.result === "uploading" && <Loader2 size={16} className="animate-spin text-[#939393]" />}
+                  {item.result === "uploading" && <Loader2 size={16} className="animate-spin text-muted" />}
                   {item.result === "saved" && (
                     <span className="flex items-center gap-1 text-xs font-medium text-emerald-600">
                       <Check size={14} />
@@ -243,7 +243,7 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
                   {item.match.kind === "matched" && item.result === "pending" && (
                     <Link
                       href={`/businesses/${item.match.business.id}`}
-                      className="text-xs font-medium text-[#939393] hover:text-brand-red"
+                      className="text-xs font-medium text-muted hover:text-brand-red"
                     >
                       View
                     </Link>
@@ -253,7 +253,7 @@ export function BatchUploadBoard({ businesses }: { businesses: BusinessOption[] 
                       type="button"
                       onClick={() => removeItem(item.id)}
                       aria-label="Remove"
-                      className="text-[#939393] hover:text-brand-red"
+                      className="text-muted hover:text-brand-red"
                     >
                       <Trash2 size={16} />
                     </button>

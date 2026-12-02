@@ -32,7 +32,7 @@ export function ReviewStep({
             type="button"
             onClick={onSaveDraft}
             disabled={pending}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#f2f2f3] px-6 py-3 text-sm font-medium text-[#939393] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-xl bg-surface-alt px-6 py-3 text-sm font-medium text-muted disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending && <Loader2 size={16} className="animate-spin" />}
             Save as Draft

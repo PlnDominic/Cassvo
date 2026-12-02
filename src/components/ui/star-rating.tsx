@@ -6,7 +6,7 @@ export function StarRating({
   countSuffix = "",
   size = 14,
   className = "",
-  textClassName = "text-[#939393]",
+  textClassName = "text-muted",
 }: {
   rating: number;
   count?: number;

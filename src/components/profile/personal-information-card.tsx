@@ -15,12 +15,12 @@ export function PersonalInformationCard({ info }: { info: PersonalInfo }) {
 
   return (
     <div className="rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
-      <p className="mb-5 text-sm font-medium text-[#060606]">Personal Information</p>
+      <p className="mb-5 text-sm font-medium text-ink">Personal Information</p>
       <div className="grid grid-cols-1 gap-x-12 gap-y-5 sm:grid-cols-2">
         {rows.map((row) => (
           <div key={row.label}>
-            <p className="mb-1 text-xs text-[#939393]">{row.label}</p>
-            <p className="text-sm font-medium text-[#060606]">{row.value}</p>
+            <p className="mb-1 text-xs text-muted">{row.label}</p>
+            <p className="text-sm font-medium text-ink">{row.value}</p>
           </div>
         ))}
       </div>

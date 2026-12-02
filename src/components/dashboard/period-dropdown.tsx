@@ -38,7 +38,7 @@ export function PeriodDropdown({
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-[5px] border border-[#939393]/30 px-3 py-2 text-xs font-medium tracking-[0.01em] text-[#060606]"
+        className="flex items-center gap-2 rounded-[5px] border border-muted/30 px-3 py-2 text-xs font-medium tracking-[0.01em] text-ink"
       >
         {selected}
         <ChevronDown size={14} className={open ? "rotate-180 transition-transform" : "transition-transform"} />
@@ -47,7 +47,7 @@ export function PeriodDropdown({
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 top-[calc(100%+6px)] z-50 w-[140px] overflow-hidden rounded-[10px] border border-[#ececed] bg-white shadow-[0px_8px_24px_0px_rgba(0,0,0,0.1)]"
+          className="absolute right-0 top-[calc(100%+6px)] z-50 w-[140px] overflow-hidden rounded-[10px] border border-hairline bg-white shadow-[0px_8px_24px_0px_rgba(0,0,0,0.1)]"
         >
           {PERIODS.map((period) => (
             <button
@@ -60,8 +60,8 @@ export function PeriodDropdown({
                 onChange?.(period);
                 setOpen(false);
               }}
-              className={`block w-full px-3 py-2 text-left text-xs font-medium tracking-[0.01em] hover:bg-[#f7f7f8] ${
-                period === selected ? "text-brand-red" : "text-[#060606]"
+              className={`block w-full px-3 py-2 text-left text-xs font-medium tracking-[0.01em] hover:bg-surface ${
+                period === selected ? "text-brand-red" : "text-ink"
               }`}
             >
               {period}

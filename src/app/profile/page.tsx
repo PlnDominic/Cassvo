@@ -19,7 +19,7 @@ export default async function ProfilePage() {
   if (!admin) {
     return (
       <DashboardShell title="Profile">
-        <p className="rounded-2xl bg-white p-10 text-center text-sm text-[#939393]">
+        <p className="rounded-2xl bg-white p-10 text-center text-sm text-muted">
           No admin account found. Add a row to <code>admin_users</code> to see your profile here.
         </p>
       </DashboardShell>

@@ -89,15 +89,15 @@ export function OnboardBusinessWizard({ adminName, categories }: { adminName: st
   if (result) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-2xl bg-white p-16 text-center shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
-        <h2 className="text-lg font-medium text-[#060606]">Business onboarded</h2>
-        <p className="max-w-md text-sm text-[#939393]">
+        <h2 className="text-lg font-medium text-ink">Business onboarded</h2>
+        <p className="max-w-md text-sm text-muted">
           {data.name || "This business"} has been confirmed and onboarded to Cassvo.
         </p>
         <div className="mt-3 flex gap-3">
           <button
             type="button"
             onClick={() => router.push("/businesses")}
-            className="rounded-xl border border-[#ececed] bg-white px-6 py-3 text-sm font-medium text-[#060606]"
+            className="rounded-xl border border-hairline bg-white px-6 py-3 text-sm font-medium text-ink"
           >
             Back to Businesses
           </button>
@@ -138,7 +138,7 @@ export function OnboardBusinessWizard({ adminName, categories }: { adminName: st
           <button
             type="button"
             onClick={handleBack}
-            className="rounded-xl border border-[#ececed] bg-white px-6 py-3 text-sm font-medium text-[#060606]"
+            className="rounded-xl border border-hairline bg-white px-6 py-3 text-sm font-medium text-ink"
           >
             Back
           </button>

@@ -49,10 +49,10 @@ export function ReviewCard({ review }: { review: ReviewData }) {
       <div className="flex items-center gap-3">
         <Avatar name={review.name} src={review.avatarUrl} size={48} />
         <div>
-          <p className="text-sm font-medium text-[#060606]">
+          <p className="text-sm font-medium text-ink">
             {review.name}, {review.location}
           </p>
-          <p className="text-xs text-[#939393]">{review.timeAgo}</p>
+          <p className="text-xs text-muted">{review.timeAgo}</p>
         </div>
       </div>
       {review.verified && (
@@ -63,19 +63,19 @@ export function ReviewCard({ review }: { review: ReviewData }) {
 
       <div className="mt-5 flex flex-wrap gap-x-10 gap-y-3">
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Rating</p>
-          <StarRating rating={review.rating} count={review.reviewCount} size={16} textClassName="text-[#060606]" />
+          <p className="mb-1 text-xs text-muted">Rating</p>
+          <StarRating rating={review.rating} count={review.reviewCount} size={16} textClassName="text-ink" />
         </div>
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Date</p>
-          <p className="text-sm font-medium text-[#060606]">{review.date}</p>
+          <p className="mb-1 text-xs text-muted">Date</p>
+          <p className="text-sm font-medium text-ink">{review.date}</p>
         </div>
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Price</p>
-          <p className="text-sm font-medium text-[#060606]">{"¢".repeat(review.price)}</p>
+          <p className="mb-1 text-xs text-muted">Price</p>
+          <p className="text-sm font-medium text-ink">{"¢".repeat(review.price)}</p>
         </div>
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Crowd Level</p>
+          <p className="mb-1 text-xs text-muted">Crowd Level</p>
           <span className="inline-flex rounded-full border border-brand-red bg-brand-red/10 px-3 py-1 text-xs font-medium text-brand-red">
             {review.crowdLevel}
           </span>
@@ -83,19 +83,19 @@ export function ReviewCard({ review }: { review: ReviewData }) {
       </div>
 
       <div className="mt-5">
-        <p className="mb-2 text-xs text-[#939393]">Review</p>
-        <p className="text-sm leading-relaxed text-[#060606]">{review.text}</p>
+        <p className="mb-2 text-xs text-muted">Review</p>
+        <p className="text-sm leading-relaxed text-ink">{review.text}</p>
       </div>
 
       <div className="mt-4 grid grid-cols-4 gap-2">
         {visiblePhotos.map((photo, i) => (
-          <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-[#f7f7f8]">
+          <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote Supabase storage URL */}
             <img src={photo} alt="" className="size-full object-cover" />
           </div>
         ))}
         {extraPhotos > 0 && (
-          <div className="relative aspect-square overflow-hidden rounded-xl bg-[#f7f7f8]">
+          <div className="relative aspect-square overflow-hidden rounded-xl bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote Supabase storage URL */}
             <img src={review.photos[3]} alt="" className="size-full object-cover brightness-50" />
             <div className="absolute inset-0 flex items-center justify-center text-lg font-medium text-white">
@@ -105,12 +105,12 @@ export function ReviewCard({ review }: { review: ReviewData }) {
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[#606060]">
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-ink-soft">
         {review.tags.map((tag) => {
           const Icon = tagIcon(tag);
           return (
             <span key={tag} className="flex items-center gap-1.5">
-              <Icon size={16} className="text-[#606060]" />
+              <Icon size={16} className="text-ink-soft" />
               {tag}
             </span>
           );
@@ -121,7 +121,7 @@ export function ReviewCard({ review }: { review: ReviewData }) {
         <button
           type="button"
           onClick={() => vote("up")}
-          className={`flex items-center gap-1.5 text-sm font-medium ${voted === "up" ? "text-brand-red" : "text-[#606060]"}`}
+          className={`flex items-center gap-1.5 text-sm font-medium ${voted === "up" ? "text-brand-red" : "text-ink-soft"}`}
         >
           <ThumbsUp size={16} />
           {likes}
@@ -129,7 +129,7 @@ export function ReviewCard({ review }: { review: ReviewData }) {
         <button
           type="button"
           onClick={() => vote("down")}
-          className={`flex items-center gap-1.5 text-sm font-medium ${voted === "down" ? "text-brand-red" : "text-[#606060]"}`}
+          className={`flex items-center gap-1.5 text-sm font-medium ${voted === "down" ? "text-brand-red" : "text-ink-soft"}`}
         >
           <ThumbsDown size={16} />
           {dislikes}

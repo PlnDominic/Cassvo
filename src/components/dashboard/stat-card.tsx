@@ -11,7 +11,7 @@ interface StatCardProps {
 
 const ICON_COLOR_CLASSES = {
   red: { bg: "bg-brand-red/20", icon: "text-brand-red" },
-  green: { bg: "bg-[#34c759]/20", icon: "text-[#34c759]" },
+  green: { bg: "bg-success/20", icon: "text-success" },
 };
 
 export function StatCard({ label, value, trend, iconColor = "red" }: StatCardProps) {
@@ -32,8 +32,8 @@ export function StatCard({ label, value, trend, iconColor = "red" }: StatCardPro
           <p className="text-[16px] text-[#e6e6e6]">–</p>
         ) : trend.type === "up" ? (
           <div className="flex items-center gap-1.5 text-[16px] tracking-[0.01em]">
-            <TrendingUp size={20} className="text-[#34c759]" />
-            <span className="font-medium text-[#34c759]">{trend.text.split(" ")[0]}</span>
+            <TrendingUp size={20} className="text-success" />
+            <span className="font-medium text-success">{trend.text.split(" ")[0]}</span>
             <span className="text-[#e6e6e6]">{trend.text.split(" ").slice(1).join(" ")}</span>
           </div>
         ) : (

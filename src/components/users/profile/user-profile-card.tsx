@@ -15,19 +15,19 @@ export function UserProfileCard({ user }: { user: UserProfileData }) {
       <div className="flex items-center gap-4">
         <Avatar name={user.name} src={user.avatarUrl} size={56} />
         <div>
-          <p className="text-base font-medium text-[#060606]">{user.name}</p>
-          <p className="text-xs text-[#939393]">{user.memberLabel}</p>
+          <p className="text-base font-medium text-ink">{user.name}</p>
+          <p className="text-xs text-muted">{user.memberLabel}</p>
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
         {rows.map((row) => (
           <div key={row.label} className="flex items-center justify-between gap-4 text-sm">
-            <span className="flex items-center gap-2 font-medium text-[#060606]">
+            <span className="flex items-center gap-2 font-medium text-ink">
               <FileText size={16} className="shrink-0 text-brand-red" />
               {row.label}
             </span>
-            <span className="text-[#606060]">{row.value}</span>
+            <span className="text-ink-soft">{row.value}</span>
           </div>
         ))}
       </div>

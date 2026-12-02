@@ -17,7 +17,7 @@ export function UsersTable({
     <div className="overflow-x-auto rounded-2xl bg-white shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
       <table className="w-full min-w-[820px] text-sm">
         <thead>
-          <tr className="border-b border-[#ececed] text-left text-sm text-[#060606]">
+          <tr className="border-b border-hairline text-left text-sm text-ink">
             <th className="px-6 py-4 font-medium">User</th>
             <th className="px-6 py-4 font-medium">Phone Number</th>
             <th className="px-6 py-4 font-medium">Reviews Posted</th>
@@ -29,20 +29,20 @@ export function UsersTable({
         </thead>
         <tbody>
           {users.map((user) => (
-            <tr key={user.id} className="border-b border-[#ececed] last:border-b-0">
+            <tr key={user.id} className="border-b border-hairline last:border-b-0">
               <td className="px-6 py-4">
                 <Link href={`/users/${user.id}`} className="flex items-center gap-3 hover:opacity-80">
                   <Avatar name={user.name} src={user.avatarUrl} size={40} />
                   <div>
-                    <p className="font-medium text-[#060606]">{user.name}</p>
-                    <p className="text-xs text-[#939393]">{user.email}</p>
+                    <p className="font-medium text-ink">{user.name}</p>
+                    <p className="text-xs text-muted">{user.email}</p>
                   </div>
                 </Link>
               </td>
-              <td className="px-6 py-4 text-[#606060]">{user.phone}</td>
-              <td className="px-6 py-4 text-[#606060]">{user.reviewsPosted ?? "–"}</td>
-              <td className="px-6 py-4 text-[#606060]">{user.reports ?? "–"}</td>
-              <td className="px-6 py-4 text-[#606060]">{user.joinedDate}</td>
+              <td className="px-6 py-4 text-ink-soft">{user.phone}</td>
+              <td className="px-6 py-4 text-ink-soft">{user.reviewsPosted ?? "–"}</td>
+              <td className="px-6 py-4 text-ink-soft">{user.reports ?? "–"}</td>
+              <td className="px-6 py-4 text-ink-soft">{user.joinedDate}</td>
               <td className="px-6 py-4">
                 <UserStatusBadge verified={user.verified} />
               </td>
@@ -69,7 +69,7 @@ export function UsersTable({
           ))}
           {users.length === 0 && (
             <tr>
-              <td colSpan={7} className="px-6 py-10 text-center text-sm text-[#939393]">
+              <td colSpan={7} className="px-6 py-10 text-center text-sm text-muted">
                 No users in this queue.
               </td>
             </tr>

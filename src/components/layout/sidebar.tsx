@@ -93,7 +93,7 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-full w-[260px] max-w-[82vw] shrink-0 -translate-x-full flex-col bg-[#060606] px-5 py-6 transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-[260px] lg:max-w-none lg:translate-x-0 lg:py-8 ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-full w-[260px] max-w-[82vw] shrink-0 -translate-x-full flex-col bg-ink px-5 py-6 transition-transform duration-200 ease-out lg:static lg:z-auto lg:w-[260px] lg:max-w-none lg:translate-x-0 lg:py-8 ${
           open ? "translate-x-0" : ""
         }`}
       >

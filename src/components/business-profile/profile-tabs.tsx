@@ -48,7 +48,7 @@ export function ProfileTabs({
 
   return (
     <div>
-      <div className="flex gap-8 border-b border-[#ececed]">
+      <div className="flex gap-8 border-b border-hairline">
         {tabs.map((tab) => {
           const isActive = active === tab.key;
           return (
@@ -58,10 +58,10 @@ export function ProfileTabs({
               onClick={() => setActive(tab.key)}
               className={`relative flex items-center gap-1.5 pb-3 text-sm font-medium transition-colors ${
                 isActive
-                  ? "text-[#060606]"
+                  ? "text-ink"
                   : tab.danger
                     ? "text-brand-red"
-                    : "text-[#606060] hover:text-[#060606]"
+                    : "text-ink-soft hover:text-ink"
               }`}
             >
               {tab.label}
@@ -70,7 +70,7 @@ export function ProfileTabs({
                   className={
                     tab.danger && !isActive
                       ? "text-brand-red"
-                      : (tab.countClassName ?? "text-[#939393]")
+                      : (tab.countClassName ?? "text-muted")
                   }
                 >
                   ({tab.count})

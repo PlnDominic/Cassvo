@@ -73,15 +73,15 @@ export function AnalyticsLineChart({
   return (
     <div className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-[#060606]">{title}</p>
-        <span className="flex items-center gap-1 text-xs font-medium text-[#939393]">
+        <p className="text-sm font-medium text-ink">{title}</p>
+        <span className="flex items-center gap-1 text-xs font-medium text-muted">
           {monthLabel}
           <ChevronDown size={12} />
         </span>
       </div>
 
       <div className="flex items-baseline gap-2">
-        <span className="text-2xl font-medium text-[#060606]">{total}</span>
+        <span className="text-2xl font-medium text-ink">{total}</span>
         <span className="text-sm font-medium text-emerald-500">{changeText}</span>
       </div>
 

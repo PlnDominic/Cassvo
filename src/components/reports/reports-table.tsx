@@ -14,7 +14,7 @@ export function ReportsTable({
     <div className="overflow-x-auto rounded-2xl bg-white shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
       <table className="w-full min-w-[720px] text-sm">
         <thead>
-          <tr className="border-b border-[#ececed] text-left text-sm text-[#060606]">
+          <tr className="border-b border-hairline text-left text-sm text-ink">
             <th className="px-6 py-4 font-medium">Reported Item</th>
             <th className="px-6 py-4 font-medium">Type</th>
             <th className="px-6 py-4 font-medium">Reported By</th>
@@ -24,8 +24,8 @@ export function ReportsTable({
         </thead>
         <tbody>
           {reports.map((report) => (
-            <tr key={report.id} className="border-b border-[#ececed] last:border-b-0">
-              <td className="px-6 py-4 font-medium text-[#060606]">
+            <tr key={report.id} className="border-b border-hairline last:border-b-0">
+              <td className="px-6 py-4 font-medium text-ink">
                 <div className="flex flex-col items-start gap-1.5">
                   <Link href={`/reports/${report.id}`} className="hover:text-brand-red">
                     {report.reportedItem}
@@ -41,14 +41,14 @@ export function ReportsTable({
               <td className="px-6 py-4">
                 <ReportKindBadge kind={report.kind} />
               </td>
-              <td className="px-6 py-4 text-[#606060]">{report.reportedBy}</td>
-              <td className="px-6 py-4 text-[#606060]">{report.reason}</td>
-              <td className="px-6 py-4 text-[#939393]">{report.date}</td>
+              <td className="px-6 py-4 text-ink-soft">{report.reportedBy}</td>
+              <td className="px-6 py-4 text-ink-soft">{report.reason}</td>
+              <td className="px-6 py-4 text-muted">{report.date}</td>
             </tr>
           ))}
           {reports.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-6 py-10 text-center text-sm text-[#939393]">
+              <td colSpan={5} className="px-6 py-10 text-center text-sm text-muted">
                 No reports found.
               </td>
             </tr>

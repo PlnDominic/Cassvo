@@ -58,8 +58,8 @@ export function RowActionsMenu({ actions, label = "Row actions" }: { actions: Ro
   }, [open, updatePosition]);
 
   const itemClass = (danger?: boolean) =>
-    `block w-full px-4 py-2.5 text-left text-sm font-medium hover:bg-[#f7f7f8] ${
-      danger ? "text-brand-red" : "text-[#060606]"
+    `block w-full px-4 py-2.5 text-left text-sm font-medium hover:bg-surface ${
+      danger ? "text-brand-red" : "text-ink"
     }`;
 
   return (
@@ -71,7 +71,7 @@ export function RowActionsMenu({ actions, label = "Row actions" }: { actions: Ro
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="text-[#939393] hover:text-[#060606]"
+        className="text-muted hover:text-ink"
       >
         <MoreHorizontal size={18} />
       </button>
@@ -84,7 +84,7 @@ export function RowActionsMenu({ actions, label = "Row actions" }: { actions: Ro
             ref={menuRef}
             role="menu"
             style={{ position: "fixed", top: position.top, left: position.left, width: MENU_WIDTH }}
-            className="z-50 overflow-hidden rounded-xl border border-[#ececed] bg-white py-1 shadow-[0px_8px_24px_0px_rgba(0,0,0,0.12)]"
+            className="z-50 overflow-hidden rounded-xl border border-hairline bg-white py-1 shadow-[0px_8px_24px_0px_rgba(0,0,0,0.12)]"
           >
             {actions.map((action) =>
               action.href ? (

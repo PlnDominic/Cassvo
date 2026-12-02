@@ -40,20 +40,20 @@ export function OverviewTab({
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.8fr_1.1fr]">
       <div>
-        <h3 className="mb-3 text-lg font-medium text-[#060606]">About</h3>
-        <p className="whitespace-pre-line text-sm leading-relaxed text-[#606060]">{about}</p>
+        <h3 className="mb-3 text-lg font-medium text-ink">About</h3>
+        <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">{about}</p>
 
-        <h3 className="mt-8 mb-4 text-lg font-medium text-[#060606]">Amenities</h3>
+        <h3 className="mt-8 mb-4 text-lg font-medium text-ink">Amenities</h3>
         {amenities.length === 0 ? (
-          <p className="text-sm text-[#939393]">No amenities listed.</p>
+          <p className="text-sm text-muted">No amenities listed.</p>
         ) : (
           <div className="flex flex-wrap gap-10">
             {amenities.map((label) => {
               const Icon = amenityIcon(label);
               return (
                 <div key={label} className="flex flex-col items-center gap-2 text-center">
-                  <Icon size={28} strokeWidth={1.5} className="text-[#060606]" />
-                  <span className="text-xs text-[#606060]">{label}</span>
+                  <Icon size={28} strokeWidth={1.5} className="text-ink" />
+                  <span className="text-xs text-ink-soft">{label}</span>
                 </div>
               );
             })}
@@ -61,24 +61,24 @@ export function OverviewTab({
         )}
       </div>
 
-      <div className="lg:border-l lg:border-[#ececed] lg:pl-8">
-        <h3 className="mb-4 text-lg font-medium text-[#060606]">Highlights</h3>
+      <div className="lg:border-l lg:border-hairline lg:pl-8">
+        <h3 className="mb-4 text-lg font-medium text-ink">Highlights</h3>
         <div className="flex flex-col gap-6">
           {highlights.map((h) => (
             <div key={h.label} className="flex items-center justify-between gap-6 text-sm font-medium">
-              <div className="flex items-center gap-2 text-[#060606]">
+              <div className="flex items-center gap-2 text-ink">
                 <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: h.dotColor }} />
                 <span>{h.label}</span>
               </div>
-              <span className={h.valueClassName ?? "text-[#060606]"}>{h.value}</span>
+              <span className={h.valueClassName ?? "text-ink"}>{h.value}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="lg:border-l lg:border-[#ececed] lg:pl-8">
-        <h3 className="mb-4 text-lg font-medium text-[#060606]">Business location</h3>
-        <div className="h-[220px] w-full overflow-hidden rounded-2xl border border-[#ececed]">
+      <div className="lg:border-l lg:border-hairline lg:pl-8">
+        <h3 className="mb-4 text-lg font-medium text-ink">Business location</h3>
+        <div className="h-[220px] w-full overflow-hidden rounded-2xl border border-hairline">
           <iframe
             title="Business location map"
             src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
@@ -86,7 +86,7 @@ export function OverviewTab({
             loading="lazy"
           />
         </div>
-        <p className="mt-3 text-sm text-[#606060]">{address}</p>
+        <p className="mt-3 text-sm text-ink-soft">{address}</p>
         <a
           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}
           target="_blank"

@@ -25,7 +25,7 @@ export function GeneralSection({ initial }: { initial: GeneralSettings }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm font-medium text-[#060606]">General Settings</p>
+      <p className="text-sm font-medium text-ink">General Settings</p>
 
       <SettingsField
         id="platform-name"

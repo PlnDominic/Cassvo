@@ -52,8 +52,8 @@ export default async function DashboardPage() {
             {admin?.name?.trim().charAt(0).toUpperCase() ?? "?"}
           </div>
           <div>
-            <h1 className="text-xl font-medium text-[#060606]">{admin ? `Welcome ${admin.name}` : "Welcome"}</h1>
-            <p className="text-base text-[#060606]">Here is what is happening on Cassvo today</p>
+            <h1 className="text-xl font-medium text-ink">{admin ? `Welcome ${admin.name}` : "Welcome"}</h1>
+            <p className="text-base text-ink">Here is what is happening on Cassvo today</p>
           </div>
         </div>
 

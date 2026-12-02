@@ -40,8 +40,8 @@ export function BusinessPreviewCard({ data }: { data: OnboardBusinessData }) {
             )}
           </div>
           <div className="pb-1">
-            <h2 className="text-lg font-medium text-[#060606]">{data.name || "Business name"}</h2>
-            <p className="text-sm text-[#939393]">
+            <h2 className="text-lg font-medium text-ink">{data.name || "Business name"}</h2>
+            <p className="text-sm text-muted">
               {[data.businessType, data.cityArea].filter(Boolean).join(" · ") || "–"}
               <span className="ml-2 font-medium text-emerald-500">Verified</span>
             </p>
@@ -51,34 +51,34 @@ export function BusinessPreviewCard({ data }: { data: OnboardBusinessData }) {
         <div className="flex flex-col gap-6">
           <div className="flex items-center gap-10">
             <div>
-              <p className="text-base font-medium text-[#060606]">{"¢".repeat(PRICE_LEVEL[data.price] ?? 1)}</p>
-              <p className="text-xs text-[#939393]">Price</p>
+              <p className="text-base font-medium text-ink">{"¢".repeat(PRICE_LEVEL[data.price] ?? 1)}</p>
+              <p className="text-xs text-muted">Price</p>
             </div>
             <div>
-              <p className="text-base font-medium text-[#060606]">{data.waitTime || "–"}</p>
-              <p className="text-xs text-[#939393]">wait Time</p>
+              <p className="text-base font-medium text-ink">{data.waitTime || "–"}</p>
+              <p className="text-xs text-muted">wait Time</p>
             </div>
             <div>
-              <p className="text-base font-medium text-[#060606]">{data.operatingHours || "–"}</p>
-              <p className="text-xs text-[#939393]">Working Hours</p>
+              <p className="text-base font-medium text-ink">{data.operatingHours || "–"}</p>
+              <p className="text-xs text-muted">Working Hours</p>
             </div>
           </div>
 
           <div>
-            <h3 className="mb-2 text-sm font-medium text-[#060606]">About</h3>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-[#606060]">{data.description || "–"}</p>
+            <h3 className="mb-2 text-sm font-medium text-ink">About</h3>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">{data.description || "–"}</p>
           </div>
 
           {amenities.length > 0 && (
             <div>
-              <h3 className="mb-3 text-sm font-medium text-[#060606]">Amenities</h3>
+              <h3 className="mb-3 text-sm font-medium text-ink">Amenities</h3>
               <div className="flex flex-wrap gap-8">
                 {amenities.map((amenity) => {
                   const Icon = amenityIcon(amenity);
                   return (
                     <div key={amenity} className="flex flex-col items-center gap-2 text-center">
-                      <Icon size={22} strokeWidth={1.5} className="text-[#060606]" />
-                      <span className="text-xs text-[#606060]">{amenity}</span>
+                      <Icon size={22} strokeWidth={1.5} className="text-ink" />
+                      <span className="text-xs text-ink-soft">{amenity}</span>
                     </div>
                   );
                 })}
@@ -87,18 +87,18 @@ export function BusinessPreviewCard({ data }: { data: OnboardBusinessData }) {
           )}
 
           <div>
-            <h3 className="mb-3 text-sm font-medium text-[#060606]">Contact Info</h3>
-            <div className="flex flex-col gap-2 text-sm text-[#606060]">
+            <h3 className="mb-3 text-sm font-medium text-ink">Contact Info</h3>
+            <div className="flex flex-col gap-2 text-sm text-ink-soft">
               <div className="flex items-center gap-2">
-                <MapPin size={14} className="shrink-0 text-[#939393]" />
+                <MapPin size={14} className="shrink-0 text-muted" />
                 {data.businessAddress || "–"}
               </div>
               <div className="flex items-center gap-2">
-                <Phone size={14} className="shrink-0 text-[#939393]" />
+                <Phone size={14} className="shrink-0 text-muted" />
                 {data.phone || "–"}
               </div>
               <div className="flex items-center gap-2">
-                <Globe size={14} className="shrink-0 text-[#939393]" />
+                <Globe size={14} className="shrink-0 text-muted" />
                 {data.website || "–"}
               </div>
             </div>

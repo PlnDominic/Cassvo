@@ -33,27 +33,27 @@ export function NotificationsBoard({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="mb-3 text-sm font-medium text-[#060606]">All Notification</p>
+        <p className="mb-3 text-sm font-medium text-ink">All Notification</p>
         <NotificationsToolbar onMarkAllRead={markAllRead} markAllDisabled={!hasUnread} />
       </div>
 
       <div>
-        <p className="mb-3 text-sm font-medium text-[#060606]">Today</p>
+        <p className="mb-3 text-sm font-medium text-ink">Today</p>
         <div className="flex flex-col gap-1">
           {items.today.map((n) => (
             <NotificationRow key={n.id} notification={n} onView={() => markRead("today", n.id)} />
           ))}
-          {items.today.length === 0 && <p className="text-sm text-[#939393]">Nothing today.</p>}
+          {items.today.length === 0 && <p className="text-sm text-muted">Nothing today.</p>}
         </div>
       </div>
 
       <div>
-        <p className="mb-3 text-sm font-medium text-[#060606]">Yesterday</p>
+        <p className="mb-3 text-sm font-medium text-ink">Yesterday</p>
         <div className="flex flex-col gap-1">
           {items.yesterday.map((n) => (
             <NotificationRow key={n.id} notification={n} onView={() => markRead("yesterday", n.id)} />
           ))}
-          {items.yesterday.length === 0 && <p className="text-sm text-[#939393]">Nothing yesterday.</p>}
+          {items.yesterday.length === 0 && <p className="text-sm text-muted">Nothing yesterday.</p>}
         </div>
       </div>
     </div>

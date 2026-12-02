@@ -119,7 +119,7 @@ export function EditBusinessForm({ business, categories }: { business: BusinessD
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)] sm:p-8">
-        <p className="mb-6 text-sm font-medium text-[#060606]">Business Info</p>
+        <p className="mb-6 text-sm font-medium text-ink">Business Info</p>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
           <div className="flex flex-col gap-6">
             <FormField
@@ -156,7 +156,7 @@ export function EditBusinessForm({ business, categories }: { business: BusinessD
       </div>
 
       <div className="rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)] sm:p-8">
-        <p className="mb-6 text-sm font-medium text-[#060606]">Details</p>
+        <p className="mb-6 text-sm font-medium text-ink">Details</p>
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-2">
           <FormField id="edit-phone" label="Phone Number" value={data.phone} onChange={(e) => patch({ phone: e.target.value })} />
           <FormField id="edit-wait-time" label="Wait Time" value={data.waitTime} onChange={(e) => patch({ waitTime: e.target.value })} />
@@ -186,11 +186,11 @@ export function EditBusinessForm({ business, categories }: { business: BusinessD
       </div>
 
       <div className="rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)] sm:p-8">
-        <p className="mb-1 text-sm font-medium text-[#060606]">Photos</p>
-        <p className="mb-4 text-xs text-[#939393]">Interior, exterior, products etc.</p>
+        <p className="mb-1 text-sm font-medium text-ink">Photos</p>
+        <p className="mb-4 text-xs text-muted">Interior, exterior, products etc.</p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {data.photos.map((photo) => (
-            <div key={photo.id} className="group relative aspect-square overflow-hidden rounded-xl bg-[#f7f7f8]">
+            <div key={photo.id} className="group relative aspect-square overflow-hidden rounded-xl bg-surface">
               {/* eslint-disable-next-line @next/next/no-img-element -- mix of remote Supabase URLs and local blob previews */}
               <img src={photo.preview} alt="" className="size-full object-cover" />
               <button
@@ -216,7 +216,7 @@ export function EditBusinessForm({ business, categories }: { business: BusinessD
           <button
             type="button"
             onClick={() => photoInputRef.current?.click()}
-            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#c9c9cb] text-xs font-medium text-[#939393] hover:border-brand-red hover:text-brand-red"
+            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#c9c9cb] text-xs font-medium text-muted hover:border-brand-red hover:text-brand-red"
           >
             <Plus size={18} />
             Add
@@ -234,7 +234,7 @@ export function EditBusinessForm({ business, categories }: { business: BusinessD
         <button
           type="button"
           onClick={() => router.push(`/businesses/${business.id}`)}
-          className="rounded-xl border border-[#ececed] bg-white px-6 py-3 text-sm font-medium text-[#060606]"
+          className="rounded-xl border border-hairline bg-white px-6 py-3 text-sm font-medium text-ink"
         >
           Cancel
         </button>

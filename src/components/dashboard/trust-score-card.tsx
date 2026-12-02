@@ -20,9 +20,9 @@ export function TrustScoreCard({ score }: { score: TrustScore }) {
   return (
     <div className="flex-1 rounded-[11px] bg-white p-5 shadow-[6px_6px_56px_0px_rgba(0,0,0,0.08)]">
       <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-1 text-xs font-medium tracking-[0.01em] text-[#060606]">
+        <div className="flex items-center gap-1 text-xs font-medium tracking-[0.01em] text-ink">
           <span>Trust Score</span>
-          <BadgeCheck size={16} className="text-[#060606]" />
+          <BadgeCheck size={16} className="text-ink" />
         </div>
         <span
           className="rounded-[10px] px-3 py-1 text-xs font-medium tracking-[0.01em]"
@@ -39,13 +39,13 @@ export function TrustScoreCard({ score }: { score: TrustScore }) {
             {rows.map((row) => (
               <div key={row.label} className="flex items-center gap-1.5">
                 <Star size={12} className="fill-brand-red text-brand-red" />
-                <span className="text-xs font-medium tracking-[0.01em] text-[#060606]">{row.label}</span>
+                <span className="text-xs font-medium tracking-[0.01em] text-ink">{row.label}</span>
               </div>
             ))}
           </div>
           <div className="flex flex-col gap-3">
             {rows.map((row) => (
-              <span key={row.label} className="text-xs font-medium tracking-[0.01em] text-[#060606]">
+              <span key={row.label} className="text-xs font-medium tracking-[0.01em] text-ink">
                 {row.value}
               </span>
             ))}

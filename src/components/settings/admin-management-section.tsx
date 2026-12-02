@@ -89,7 +89,7 @@ export function AdminManagementSection({
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <p className="mb-4 text-sm font-medium text-[#060606]">Admin Users</p>
+        <p className="mb-4 text-sm font-medium text-ink">Admin Users</p>
         <AdminUsersTable
           admins={admins}
           onRemove={handleRemove}
@@ -99,7 +99,7 @@ export function AdminManagementSection({
       </div>
 
       {!viewerIsAdmin && (
-        <p className="rounded-xl border border-dashed border-[#ececed] p-4 text-sm text-[#939393]">
+        <p className="rounded-xl border border-dashed border-hairline p-4 text-sm text-muted">
           Moderators can view the admin roster but only an Admin can invite, remove, or change anyone&apos;s role or
           status.
         </p>
@@ -108,7 +108,7 @@ export function AdminManagementSection({
       {viewerIsAdmin && (
         <>
           <div>
-            <p className="mb-4 text-sm font-medium text-[#060606]">Invite New Admin</p>
+            <p className="mb-4 text-sm font-medium text-ink">Invite New Admin</p>
             <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
               <SettingsField
                 id="invite-name"
@@ -118,7 +118,7 @@ export function AdminManagementSection({
                 onChange={(e) => setFullName(e.target.value)}
               />
               <div>
-                <p className="mb-2 text-sm font-medium text-[#060606]">Permissions</p>
+                <p className="mb-2 text-sm font-medium text-ink">Permissions</p>
                 <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                   {ADMIN_PERMISSIONS.map((label) => (
                     <PermissionToggle

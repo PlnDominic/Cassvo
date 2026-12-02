@@ -31,7 +31,7 @@ export function FilterDropdown({
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-xl border border-[#ececed] bg-white px-4 py-2.5 text-sm font-medium text-[#060606]"
+        className="flex items-center gap-2 rounded-xl border border-hairline bg-white px-4 py-2.5 text-sm font-medium text-ink"
       >
         {selected}
         <ChevronDown size={16} className={open ? "rotate-180 transition-transform" : "transition-transform"} />
@@ -40,7 +40,7 @@ export function FilterDropdown({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 top-[calc(100%+6px)] z-50 w-[160px] overflow-hidden rounded-[10px] border border-[#ececed] bg-white shadow-[0px_8px_24px_0px_rgba(0,0,0,0.1)]"
+          className="absolute left-0 top-[calc(100%+6px)] z-50 w-[160px] overflow-hidden rounded-[10px] border border-hairline bg-white shadow-[0px_8px_24px_0px_rgba(0,0,0,0.1)]"
         >
           {options.map((option) => (
             <button
@@ -53,8 +53,8 @@ export function FilterDropdown({
                 setOpen(false);
                 onChange?.(option);
               }}
-              className={`block w-full px-4 py-2.5 text-left text-sm font-medium hover:bg-[#f7f7f8] ${
-                option === selected ? "text-brand-red" : "text-[#060606]"
+              className={`block w-full px-4 py-2.5 text-left text-sm font-medium hover:bg-surface ${
+                option === selected ? "text-brand-red" : "text-ink"
               }`}
             >
               {option}

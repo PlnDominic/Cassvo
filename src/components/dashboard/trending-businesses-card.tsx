@@ -5,9 +5,9 @@ import type { TrendingBusiness } from "@/lib/data/dashboard";
 export function TrendingBusinessesCard({ businesses }: { businesses: TrendingBusiness[] }) {
   return (
     <div className="w-full rounded-[10px] bg-white p-4 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.08)]">
-      <p className="mb-4 text-xs font-medium tracking-[0.01em] text-[#060606]">Trending Businesses</p>
+      <p className="mb-4 text-xs font-medium tracking-[0.01em] text-ink">Trending Businesses</p>
       {businesses.length === 0 ? (
-        <p className="py-6 text-center text-xs text-[#939393]">No businesses yet.</p>
+        <p className="py-6 text-center text-xs text-muted">No businesses yet.</p>
       ) : (
         <div className="flex flex-col gap-4">
           {businesses.map((b) => (
@@ -20,8 +20,8 @@ export function TrendingBusinessesCard({ businesses }: { businesses: TrendingBus
                   )}
                 </div>
                 <div>
-                  <p className="text-sm text-[#060606]/90">{b.name}</p>
-                  <p className="text-xs text-[#939393]/90">{b.category}</p>
+                  <p className="text-sm text-ink/90">{b.name}</p>
+                  <p className="text-xs text-muted/90">{b.category}</p>
                 </div>
               </div>
               <StarRating rating={b.rating} count={b.reviewCount} size={11} />

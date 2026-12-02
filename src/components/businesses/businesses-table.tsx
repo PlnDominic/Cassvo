@@ -24,7 +24,7 @@ export function BusinessesTable({
     <div className="overflow-x-auto rounded-2xl bg-white shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
       <table className="w-full min-w-[760px] text-sm">
         <thead>
-          <tr className="border-b border-[#ececed] text-left text-sm text-[#060606]">
+          <tr className="border-b border-hairline text-left text-sm text-ink">
             <th className="w-10 px-6 py-4">
               <input
                 type="checkbox"
@@ -44,7 +44,7 @@ export function BusinessesTable({
         </thead>
         <tbody>
           {businesses.map((business) => (
-            <tr key={business.id} className="border-b border-[#ececed] last:border-b-0">
+            <tr key={business.id} className="border-b border-hairline last:border-b-0">
               <td className="px-6 py-4">
                 <input
                   type="checkbox"
@@ -54,16 +54,16 @@ export function BusinessesTable({
                   className="h-4 w-4 rounded border-[#d0d0d1]"
                 />
               </td>
-              <td className="px-6 py-4 font-medium text-[#060606]">
+              <td className="px-6 py-4 font-medium text-ink">
                 <Link href={`/businesses/${business.id}`} className="hover:text-brand-red">
                   {business.name}
                 </Link>
               </td>
-              <td className="px-6 py-4 text-[#606060]">{business.category}</td>
+              <td className="px-6 py-4 text-ink-soft">{business.category}</td>
               <td className="px-6 py-4">
                 <VerificationBadge status={business.status} />
               </td>
-              <td className="px-6 py-4 text-[#606060]">
+              <td className="px-6 py-4 text-ink-soft">
                 {business.reviews !== null ? business.reviews.toLocaleString() : "–"}
               </td>
               <td className="px-6 py-4">
@@ -94,7 +94,7 @@ export function BusinessesTable({
           ))}
           {businesses.length === 0 && (
             <tr>
-              <td colSpan={7} className="px-6 py-10 text-center text-sm text-[#939393]">
+              <td colSpan={7} className="px-6 py-10 text-center text-sm text-muted">
                 No businesses in this queue.
               </td>
             </tr>

@@ -3,7 +3,7 @@ const VARIANTS = {
   amber: "bg-amber-100 text-amber-700",
   red: "bg-brand-red/10 text-brand-red",
   purple: "bg-indigo-100 text-indigo-700",
-  gray: "bg-black/5 text-[#060606]",
+  gray: "bg-black/5 text-ink",
 };
 
 export function Badge({

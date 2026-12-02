@@ -23,26 +23,26 @@ export function ModerationDetailPanel({
         <div className="flex items-center gap-3">
           <Avatar name={review.name} src={review.avatarUrl} size={52} />
           <div>
-            <p className="text-base font-medium text-[#060606]">
+            <p className="text-base font-medium text-ink">
               {review.name}, {review.location}
             </p>
-            <p className="text-xs text-[#939393]">{review.timeAgo}</p>
-            <p className="text-xs text-[#939393]">Reviewed: {review.business}</p>
+            <p className="text-xs text-muted">{review.timeAgo}</p>
+            <p className="text-xs text-muted">Reviewed: {review.business}</p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <p className="text-sm font-medium text-[#060606]">{review.business}</p>
-            <p className="text-xs text-[#939393]">{review.businessCategory}</p>
-            <p className="text-xs text-[#939393]">{review.businessLocation}</p>
+            <p className="text-sm font-medium text-ink">{review.business}</p>
+            <p className="text-xs text-muted">{review.businessCategory}</p>
+            <p className="text-xs text-muted">{review.businessLocation}</p>
           </div>
           <div className="relative size-14 shrink-0 overflow-hidden rounded-xl">
             {review.businessPhotoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- remote Supabase storage URL
               <img src={review.businessPhotoUrl} alt={review.business} className="size-full object-cover" />
             ) : (
-              <div className="size-full bg-[#f7f7f8]" />
+              <div className="size-full bg-surface" />
             )}
           </div>
         </div>
@@ -50,19 +50,19 @@ export function ModerationDetailPanel({
 
       <div className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Rating</p>
-          <StarRating rating={review.rating} count={review.reviewCount} size={16} textClassName="text-[#060606]" />
+          <p className="mb-1 text-xs text-muted">Rating</p>
+          <StarRating rating={review.rating} count={review.reviewCount} size={16} textClassName="text-ink" />
         </div>
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Date</p>
-          <p className="text-sm font-medium text-[#060606]">{review.date}</p>
+          <p className="mb-1 text-xs text-muted">Date</p>
+          <p className="text-sm font-medium text-ink">{review.date}</p>
         </div>
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Price</p>
-          <p className="text-sm font-medium text-[#060606]">{"¢".repeat(review.price)}</p>
+          <p className="mb-1 text-xs text-muted">Price</p>
+          <p className="text-sm font-medium text-ink">{"¢".repeat(review.price)}</p>
         </div>
         <div>
-          <p className="mb-1 text-xs text-[#939393]">Crowd Level</p>
+          <p className="mb-1 text-xs text-muted">Crowd Level</p>
           <span className="inline-flex rounded-full border border-brand-red bg-brand-red/10 px-3 py-1 text-xs font-medium text-brand-red">
             {review.crowdLevel}
           </span>
@@ -83,19 +83,19 @@ export function ModerationDetailPanel({
       )}
 
       <div className="mt-5">
-        <p className="mb-2 text-xs text-[#939393]">Review</p>
-        <p className="text-sm leading-relaxed text-[#060606]">{review.text}</p>
+        <p className="mb-2 text-xs text-muted">Review</p>
+        <p className="text-sm leading-relaxed text-ink">{review.text}</p>
       </div>
 
       <div className="mt-4 grid grid-cols-4 gap-2">
         {review.photos.slice(0, 3).map((photo, i) => (
-          <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-[#f7f7f8]">
+          <div key={i} className="relative aspect-square overflow-hidden rounded-xl bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote Supabase storage URL */}
             <img src={photo} alt="" className="size-full object-cover" />
           </div>
         ))}
         {review.photos.length > 3 && (
-          <div className="relative aspect-square overflow-hidden rounded-xl bg-[#f7f7f8]">
+          <div className="relative aspect-square overflow-hidden rounded-xl bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote Supabase storage URL */}
             <img src={review.photos[3]} alt="" className="size-full object-cover brightness-50" />
             <div className="absolute inset-0 flex items-center justify-center text-lg font-medium text-white">
@@ -105,7 +105,7 @@ export function ModerationDetailPanel({
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[#606060]">
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-ink-soft">
         {review.tags.map((tag) => (
           <span key={tag} className="flex items-center gap-1.5">
             {tag}
@@ -127,7 +127,7 @@ export function ModerationDetailPanel({
           type="button"
           onClick={onReject}
           disabled={pending}
-          className="flex items-center gap-2 rounded-xl border border-[#ececed] px-6 py-3 text-sm font-medium text-[#060606] disabled:opacity-50"
+          className="flex items-center gap-2 rounded-xl border border-hairline px-6 py-3 text-sm font-medium text-ink disabled:opacity-50"
         >
           {pending ? <Loader2 size={16} className="animate-spin" /> : <X size={16} />}
           Reject

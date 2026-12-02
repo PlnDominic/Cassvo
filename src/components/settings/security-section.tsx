@@ -83,8 +83,8 @@ export function SecuritySection({
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row">
-        <div className="flex-1 rounded-xl border border-[#ececed] p-5">
-          <p className="mb-4 text-sm font-medium text-[#060606]">Login Security</p>
+        <div className="flex-1 rounded-xl border border-hairline p-5">
+          <p className="mb-4 text-sm font-medium text-ink">Login Security</p>
           <div className="flex flex-col gap-4">
             <SettingsSelect
               id="failed-login-limit"
@@ -103,17 +103,17 @@ export function SecuritySection({
           </div>
         </div>
 
-        <div className="flex-1 rounded-xl border border-[#ececed] p-5">
-          <p className="mb-4 text-sm font-medium text-[#060606]">Active Sessions</p>
+        <div className="flex-1 rounded-xl border border-hairline p-5">
+          <p className="mb-4 text-sm font-medium text-ink">Active Sessions</p>
           <div className="flex flex-col gap-3">
-            {visibleSessions.length === 0 && <p className="text-sm text-[#939393]">No active sessions recorded.</p>}
+            {visibleSessions.length === 0 && <p className="text-sm text-muted">No active sessions recorded.</p>}
             {visibleSessions.map((session) => (
               <div key={session.id} className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar name={session.name} size={36} />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[#060606]">{session.name}</p>
-                    <p className="truncate text-xs text-[#939393]">{session.detail}</p>
+                    <p className="truncate text-sm font-medium text-ink">{session.name}</p>
+                    <p className="truncate text-xs text-muted">{session.detail}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">

@@ -37,7 +37,7 @@ export function DraftsBoard({ drafts: initialDrafts }: { drafts: BusinessDraft[]
       />
       <DraftsTable drafts={paged} onDelete={removeDraft} />
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-        <p className="text-sm text-[#939393]">
+        <p className="text-sm text-muted">
           Showing {paged.length} of {filtered.length}
         </p>
         <Pagination page={currentPage} pageCount={pageCount} onChange={setPage} />

@@ -8,12 +8,12 @@ type MostViewed = TrendingBusiness & { cityArea: string | null; crowdLevel: stri
 export function MostViewedCard({ business }: { business: MostViewed | null }) {
   return (
     <div className="flex-1 rounded-[11px] bg-white p-4 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.08)]">
-      <p className="mb-3 text-xs font-medium tracking-[0.01em] text-[#060606]">
+      <p className="mb-3 text-xs font-medium tracking-[0.01em] text-ink">
         Most Viewed Business This Week
       </p>
 
       {!business ? (
-        <div className="flex h-[187px] items-center justify-center rounded-[9px] bg-[#f7f7f8] text-sm text-[#939393]">
+        <div className="flex h-[187px] items-center justify-center rounded-[9px] bg-surface text-sm text-muted">
           No businesses yet.
         </div>
       ) : (

@@ -25,8 +25,8 @@ export function ModerationSection({ initial }: { initial: ModerationSettings }) 
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-sm font-medium text-[#060606]">Moderation Settings</p>
-        <p className="text-xs text-[#939393]">Configure how reviews and reports are flagged for attention</p>
+        <p className="text-sm font-medium text-ink">Moderation Settings</p>
+        <p className="text-xs text-muted">Configure how reviews and reports are flagged for attention</p>
       </div>
 
       <ToggleCard title="Risk Detection">
@@ -44,8 +44,8 @@ export function ModerationSection({ initial }: { initial: ModerationSettings }) 
       </ToggleCard>
 
       <div>
-        <p className="mb-1 text-sm font-medium text-[#060606]">Escalation</p>
-        <p className="mb-3 text-xs text-[#939393]">
+        <p className="mb-1 text-sm font-medium text-ink">Escalation</p>
+        <p className="mb-3 text-xs text-muted">
           A review reported this many times is marked Escalated and moved to the top of the Reports page
         </p>
         <SettingsSelect

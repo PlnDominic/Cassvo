@@ -26,7 +26,7 @@ export function PhotoGallery({
   return (
     <div className={`grid gap-3 ${columns === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
       {photos.map((photo) => (
-        <div key={photo.id} className="relative aspect-square overflow-hidden rounded-xl bg-[#f7f7f8]">
+        <div key={photo.id} className="relative aspect-square overflow-hidden rounded-xl bg-surface">
           {/* eslint-disable-next-line @next/next/no-img-element -- mix of static assets and user-uploaded blob previews */}
           <img src={photo.preview} alt="" className="size-full object-cover" />
         </div>
@@ -46,7 +46,7 @@ export function PhotoGallery({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#c9c9cb] text-xs font-medium text-[#939393] hover:border-brand-red hover:text-brand-red"
+            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#c9c9cb] text-xs font-medium text-muted hover:border-brand-red hover:text-brand-red"
           >
             <Plus size={18} />
             Add More

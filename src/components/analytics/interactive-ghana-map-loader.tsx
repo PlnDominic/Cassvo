@@ -8,7 +8,7 @@ const InteractiveGhanaMap = dynamic(
   () => import("./interactive-ghana-map").then((mod) => mod.InteractiveGhanaMap),
   {
     ssr: false,
-    loading: () => <div className="w-full animate-pulse rounded-[9px] bg-[#f7f7f8]" style={{ height: "100%" }} />,
+    loading: () => <div className="w-full animate-pulse rounded-[9px] bg-surface" style={{ height: "100%" }} />,
   },
 );
 

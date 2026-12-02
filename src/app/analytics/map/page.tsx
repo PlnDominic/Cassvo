@@ -72,7 +72,7 @@ export default async function ReviewMapAnalysisPage({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-[39px] items-center rounded-[10px] border border-[#ececed] px-4 text-xs font-medium tracking-[0.01em] text-[#060606]">
+            <span className="flex h-[39px] items-center rounded-[10px] border border-hairline px-4 text-xs font-medium tracking-[0.01em] text-ink">
               Ghana
             </span>
             <MapPeriodControl period={period} />

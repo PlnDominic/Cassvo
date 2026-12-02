@@ -44,7 +44,7 @@ export function AnalyticsToolbar({
       <button
         type="button"
         onClick={handleExport}
-        className="flex items-center gap-2 rounded-xl border border-[#ececed] bg-white px-4 py-2.5 text-xs font-medium text-[#060606] hover:border-brand-red hover:text-brand-red"
+        className="flex items-center gap-2 rounded-xl border border-hairline bg-white px-4 py-2.5 text-xs font-medium text-ink hover:border-brand-red hover:text-brand-red"
       >
         Export
         <Upload size={14} />

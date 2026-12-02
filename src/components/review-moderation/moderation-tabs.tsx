@@ -18,14 +18,14 @@ export function ModerationTabs({
   counts: Record<ModerationTab, number>;
 }) {
   return (
-    <div className="flex gap-8 overflow-x-auto border-b border-[#ececed]">
+    <div className="flex gap-8 overflow-x-auto border-b border-hairline">
       {TABS.map((tab) => (
         <button
           key={tab.key}
           type="button"
           onClick={() => onChange(tab.key)}
           className={`relative shrink-0 whitespace-nowrap pb-3 text-sm font-medium transition-colors ${
-            active === tab.key ? "text-[#060606]" : "text-[#939393]"
+            active === tab.key ? "text-ink" : "text-muted"
           }`}
         >
           {tab.label} <span className={tab.countClassName}>({counts[tab.key].toLocaleString()})</span>

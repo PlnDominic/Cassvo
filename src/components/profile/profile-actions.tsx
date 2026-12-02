@@ -32,7 +32,7 @@ export function ProfileActions({ loginActivity }: { loginActivity: LoginActivity
       <button
         type="button"
         onClick={handleSignOutOthers}
-        className="rounded-xl border border-[#ececed] bg-white px-6 py-3 text-sm font-medium text-[#060606]"
+        className="rounded-xl border border-hairline bg-white px-6 py-3 text-sm font-medium text-ink"
       >
         Sign Out other Devices
       </button>

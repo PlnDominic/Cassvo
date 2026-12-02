@@ -13,14 +13,14 @@ export function NotificationRow({ notification, onView }: { notification: Notifi
       <Avatar name={notification.avatarName} size={40} />
 
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-[#060606]">{notification.title}</p>
-        <p className="text-xs text-[#939393]">{notification.description}</p>
+        <p className="text-sm font-medium text-ink">{notification.title}</p>
+        <p className="text-xs text-muted">{notification.description}</p>
       </div>
 
       <Badge variant={notification.badgeVariant}>{notification.badgeLabel}</Badge>
 
       <div className="shrink-0 text-right">
-        <p className="text-xs text-[#939393]">{notification.time}</p>
+        <p className="text-xs text-muted">{notification.time}</p>
         <Link
           href={notification.href}
           onClick={onView}

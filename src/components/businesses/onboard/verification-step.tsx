@@ -20,16 +20,16 @@ export function VerificationStep({
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
       <div>
-        <h3 className="text-sm font-medium text-[#060606]">Verification Document</h3>
-        <p className="mb-4 text-xs text-[#939393]">
+        <h3 className="text-sm font-medium text-ink">Verification Document</h3>
+        <p className="mb-4 text-xs text-muted">
           Upload documents to verify this business — preview only for now, not saved yet
         </p>
         <DocumentList documents={data.documents} onRemove={removeDocument} />
       </div>
 
       <div>
-        <h3 className="text-sm font-medium text-[#060606]">Additional Photos</h3>
-        <p className="mb-4 text-xs text-[#939393]">Add Photos of Businesses ( interior, exterior, products etc )</p>
+        <h3 className="text-sm font-medium text-ink">Additional Photos</h3>
+        <p className="mb-4 text-xs text-muted">Add Photos of Businesses ( interior, exterior, products etc )</p>
         <PhotoGallery photos={data.additionalPhotos} onAdd={addPhoto} />
       </div>
     </div>

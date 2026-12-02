@@ -83,14 +83,14 @@ export function GlobalSearch() {
   function renderResults() {
     if (pending) {
       return (
-        <p className="flex items-center gap-2 px-4 py-6 text-sm text-[#939393]">
+        <p className="flex items-center gap-2 px-4 py-6 text-sm text-muted">
           <Loader2 size={16} className="animate-spin" />
           Searching…
         </p>
       );
     }
     if (results.length === 0) {
-      return <p className="px-4 py-6 text-center text-sm text-[#939393]">No results for &ldquo;{query.trim()}&rdquo;</p>;
+      return <p className="px-4 py-6 text-center text-sm text-muted">No results for &ldquo;{query.trim()}&rdquo;</p>;
     }
     return (
       <div className="max-h-[360px] overflow-y-auto">
@@ -101,14 +101,14 @@ export function GlobalSearch() {
               key={`${result.type}-${result.id}`}
               href={result.href}
               onClick={closeAll}
-              className="flex items-center gap-3 border-b border-[#ececed] px-4 py-3 last:border-b-0 hover:bg-[#f7f7f8]"
+              className="flex items-center gap-3 border-b border-hairline px-4 py-3 last:border-b-0 hover:bg-surface"
             >
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f2f2f3] text-[#606060]">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-alt text-ink-soft">
                 <Icon size={16} />
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-[#060606]">{result.title}</p>
-                <p className="truncate text-xs text-[#939393]">{result.subtitle}</p>
+                <p className="truncate text-sm font-medium text-ink">{result.title}</p>
+                <p className="truncate text-xs text-muted">{result.subtitle}</p>
               </div>
             </Link>
           );
@@ -125,15 +125,15 @@ export function GlobalSearch() {
         type="button"
         aria-label="Search"
         onClick={() => setMobileOpen(true)}
-        className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-[#ececed] md:hidden"
+        className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-hairline md:hidden"
       >
         <Search size={18} className="text-black" />
       </button>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-white md:hidden">
-          <div className="flex items-center gap-2 border-b border-[#ececed] px-4 py-3">
-            <label className="flex h-[40px] flex-1 items-center gap-2 rounded-[11px] border border-[#ececed] px-[10px]">
+          <div className="flex items-center gap-2 border-b border-hairline px-4 py-3">
+            <label className="flex h-[40px] flex-1 items-center gap-2 rounded-[11px] border border-hairline px-[10px]">
               <Search size={16} className="shrink-0 text-black/60" />
               <input
                 autoFocus
@@ -158,7 +158,7 @@ export function GlobalSearch() {
       )}
 
       <div ref={containerRef} className="relative hidden md:block md:w-[180px] lg:w-[220px]">
-        <label className="flex h-[38px] items-center gap-2 rounded-[11px] border border-[#ececed] px-[10px]">
+        <label className="flex h-[38px] items-center gap-2 rounded-[11px] border border-hairline px-[10px]">
           <Search size={16} className="shrink-0 text-black/60" />
           <input
             type="search"
@@ -173,7 +173,7 @@ export function GlobalSearch() {
         {open && hasQuery && (
           <div
             role="listbox"
-            className="absolute right-0 top-[calc(100%+8px)] z-50 w-[320px] overflow-hidden rounded-[14px] border border-[#ececed] bg-white shadow-[0px_12px_32px_0px_rgba(0,0,0,0.12)]"
+            className="absolute right-0 top-[calc(100%+8px)] z-50 w-[320px] overflow-hidden rounded-[14px] border border-hairline bg-white shadow-[0px_12px_32px_0px_rgba(0,0,0,0.12)]"
           >
             {renderResults()}
           </div>

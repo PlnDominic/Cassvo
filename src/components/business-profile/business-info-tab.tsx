@@ -12,8 +12,8 @@ export interface BusinessInfoData {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="mb-1 text-xs text-[#939393]">{label}</p>
-      <p className="text-sm font-medium text-[#060606]">{value}</p>
+      <p className="mb-1 text-xs text-muted">{label}</p>
+      <p className="text-sm font-medium text-ink">{value}</p>
     </div>
   );
 }

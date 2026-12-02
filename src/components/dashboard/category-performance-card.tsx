@@ -35,17 +35,17 @@ export function CategoryPerformanceCard({ initialCategories }: { initialCategori
   return (
     <div className="w-full rounded-[10px] bg-white p-5 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.08)]">
       <div className="mb-4 flex items-center justify-between">
-        <p className="text-xs font-medium tracking-[0.01em] text-[#060606]">Category Performance</p>
+        <p className="text-xs font-medium tracking-[0.01em] text-ink">Category Performance</p>
         <PeriodDropdown value={period} onChange={handlePeriodChange} />
       </div>
 
       {pending ? (
-        <p className="py-6 text-center text-xs text-[#939393]">Loading…</p>
+        <p className="py-6 text-center text-xs text-muted">Loading…</p>
       ) : categories.length === 0 ? (
-        <p className="py-6 text-center text-xs text-[#939393]">No category data yet.</p>
+        <p className="py-6 text-center text-xs text-muted">No category data yet.</p>
       ) : (
         <>
-          <div className="flex justify-between text-[10px] font-medium tracking-[0.01em] text-[#939393]">
+          <div className="flex justify-between text-[10px] font-medium tracking-[0.01em] text-muted">
             <span>Category</span>
             <div className="flex gap-9">
               <span>Reviews</span>
@@ -57,7 +57,7 @@ export function CategoryPerformanceCard({ initialCategories }: { initialCategori
             {categories.map((c) => (
               <div
                 key={c.name}
-                className="flex items-center justify-between text-xs font-medium tracking-[0.01em] text-[#060606]"
+                className="flex items-center justify-between text-xs font-medium tracking-[0.01em] text-ink"
               >
                 <div className="flex items-center gap-1.5">
                   <span className="size-[11px] shrink-0 rounded-full bg-brand-red" />

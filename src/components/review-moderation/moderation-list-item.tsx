@@ -19,15 +19,15 @@ export function ModerationListItem({
       type="button"
       onClick={onSelect}
       className={`w-full rounded-2xl border p-4 text-left transition-colors ${
-        selected ? "border-brand-red/40 bg-brand-red/5" : "border-transparent bg-white hover:border-[#ececed]"
+        selected ? "border-brand-red/40 bg-brand-red/5" : "border-transparent bg-white hover:border-hairline"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <Avatar name={review.name} src={review.avatarUrl} size={40} />
           <div>
-            <p className="text-sm font-medium text-[#060606]">{review.name}, {review.location}</p>
-            <p className="text-xs text-[#939393]">
+            <p className="text-sm font-medium text-ink">{review.name}, {review.location}</p>
+            <p className="text-xs text-muted">
               {review.timeAgo} · Reviewed: {review.business}
             </p>
           </div>
@@ -38,7 +38,7 @@ export function ModerationListItem({
         />
       </div>
 
-      <p className="mt-3 line-clamp-2 text-sm text-[#060606]">{review.text}</p>
+      <p className="mt-3 line-clamp-2 text-sm text-ink">{review.text}</p>
 
       {review.flags.length > 0 && (
         <div className="mt-3">
@@ -47,12 +47,12 @@ export function ModerationListItem({
       )}
 
       <div className="mt-3 flex items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[#606060]">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-ink-soft">
           {review.tags.map((tag) => {
             const Icon = tagIcon(tag);
             return (
               <span key={tag} className="flex items-center gap-1">
-                <Icon size={14} className="text-[#606060]" />
+                <Icon size={14} className="text-ink-soft" />
                 {tag}
               </span>
             );

@@ -42,7 +42,7 @@ export function ReviewsMapCard({
   return (
     <div className="w-full rounded-[10px] bg-white p-5 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.08)]">
       <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-1 text-xs font-medium tracking-[0.01em] text-[#060606]">
+        <div className="flex items-center gap-1 text-xs font-medium tracking-[0.01em] text-ink">
           <span>Reviews in Ghana</span>
           <ChevronDown size={14} />
         </div>
@@ -54,14 +54,14 @@ export function ReviewsMapCard({
         </div>
         <div className="flex shrink-0 flex-col gap-2">
           {pending ? (
-            <span className="text-xs text-[#939393]">Loading…</span>
+            <span className="text-xs text-muted">Loading…</span>
           ) : top.length === 0 ? (
-            <span className="text-xs text-[#939393]">No reviews yet</span>
+            <span className="text-xs text-muted">No reviews yet</span>
           ) : (
             top.map((area) => (
               <div
                 key={area.name}
-                className="flex items-center justify-between gap-6 text-xs font-medium tracking-[0.01em] text-[#060606]"
+                className="flex items-center justify-between gap-6 text-xs font-medium tracking-[0.01em] text-ink"
               >
                 <div className="flex items-center gap-1.5">
                   <span className="size-[11px] shrink-0 rounded-full bg-brand-red" />
@@ -75,7 +75,7 @@ export function ReviewsMapCard({
       </div>
       <Link
         href="/analytics/map"
-        className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-[5px] border border-[#939393]/30 px-4 py-2 text-xs font-medium tracking-[0.01em] text-[#060606]"
+        className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-[5px] border border-muted/30 px-4 py-2 text-xs font-medium tracking-[0.01em] text-ink"
       >
         View Full Analysis
         <ChevronDown size={14} />

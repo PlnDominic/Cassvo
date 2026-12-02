@@ -23,7 +23,7 @@ export function DraftFilterPills({
           className={`rounded-xl px-5 py-2.5 text-sm font-medium ${
             active === filter.key
               ? "bg-brand-red text-white"
-              : "border border-[#ececed] bg-white text-[#060606]"
+              : "border border-hairline bg-white text-ink"
           }`}
         >
           {filter.label}

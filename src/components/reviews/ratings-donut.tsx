@@ -48,8 +48,8 @@ export function RatingsDonut({
           })}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-[28px] leading-none text-[#060606]">{total}</span>
-          <span className="mt-1 text-xs text-[#939393]">Total</span>
+          <span className="text-[28px] leading-none text-ink">{total}</span>
+          <span className="mt-1 text-xs text-muted">Total</span>
         </div>
       </div>
 
@@ -57,8 +57,8 @@ export function RatingsDonut({
         {segments.map((segment) => (
           <div key={segment.label} className="flex items-center gap-2 text-sm">
             <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} />
-            <span className="text-[#060606]">
-              {segment.label} <span className="text-[#939393]">({segment.percent}%)</span>
+            <span className="text-ink">
+              {segment.label} <span className="text-muted">({segment.percent}%)</span>
             </span>
           </div>
         ))}

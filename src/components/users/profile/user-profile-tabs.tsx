@@ -31,7 +31,7 @@ export function UserProfileTabs({
 
   return (
     <div>
-      <div className="flex gap-8 border-b border-[#ececed]">
+      <div className="flex gap-8 border-b border-hairline">
         {TABS.map((tab) => {
           const isActive = active === tab.key;
           return (
@@ -40,12 +40,12 @@ export function UserProfileTabs({
               type="button"
               onClick={() => setActive(tab.key)}
               className={`relative flex items-center gap-1.5 pb-3 text-sm font-medium transition-colors ${
-                isActive ? "text-[#060606]" : "text-[#606060] hover:text-[#060606]"
+                isActive ? "text-ink" : "text-ink-soft hover:text-ink"
               }`}
             >
               {tab.label}
               {tab.count !== undefined && (
-                <span className={tab.danger ? "text-brand-red" : "text-[#939393]"}>({tab.count.toLocaleString()})</span>
+                <span className={tab.danger ? "text-brand-red" : "text-muted"}>({tab.count.toLocaleString()})</span>
               )}
               {isActive && <span className="absolute -bottom-px left-0 h-[2px] w-full bg-brand-red" />}
             </button>

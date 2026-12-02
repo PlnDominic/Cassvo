@@ -37,7 +37,7 @@ export function CircularProgress({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-[32px] leading-none text-[#646464]">{label}</span>
-        {sublabel && <span className="mt-2 text-xs font-medium tracking-[0.01em] text-[#060606]">{sublabel}</span>}
+        {sublabel && <span className="mt-2 text-xs font-medium tracking-[0.01em] text-ink">{sublabel}</span>}
       </div>
     </div>
   );

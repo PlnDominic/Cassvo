@@ -39,7 +39,7 @@ export function TopBar({
               <ArrowLeft size={20} className="text-black" />
             </Link>
           )}
-          <h1 className="truncate text-lg font-medium text-[#060606] sm:text-xl">{title}</h1>
+          <h1 className="truncate text-lg font-medium text-ink sm:text-xl">{title}</h1>
         </div>
       )}
 
@@ -51,7 +51,7 @@ export function TopBar({
         <Link
           href="/settings"
           aria-label="Settings"
-          className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-[#ececed]"
+          className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-hairline"
         >
           <Settings size={18} className="text-black" />
         </Link>

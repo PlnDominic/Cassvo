@@ -17,7 +17,7 @@ export function PermissionToggle({
       onClick={() => onChange(!checked)}
       role="checkbox"
       aria-checked={checked}
-      className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-[#060606] outline-none focus-visible:underline"
+      className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-ink outline-none focus-visible:underline"
     >
       <span
         className={`flex size-[18px] shrink-0 items-center justify-center rounded-md border transition-colors duration-150 ${

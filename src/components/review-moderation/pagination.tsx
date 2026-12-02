@@ -23,7 +23,7 @@ export function Pagination({
         type="button"
         onClick={() => onChange(Math.max(1, page - 1))}
         aria-label="Previous page"
-        className="flex size-8 items-center justify-center rounded-full border border-[#ececed] text-[#060606] disabled:opacity-40"
+        className="flex size-8 items-center justify-center rounded-full border border-hairline text-ink disabled:opacity-40"
         disabled={page === 1}
       >
         <ChevronLeft size={16} />
@@ -35,7 +35,7 @@ export function Pagination({
           type="button"
           onClick={() => onChange(p)}
           className={`flex size-8 items-center justify-center rounded-full text-sm font-medium ${
-            page === p ? "border border-brand-red text-brand-red" : "text-[#060606]"
+            page === p ? "border border-brand-red text-brand-red" : "text-ink"
           }`}
         >
           {p}
@@ -44,11 +44,11 @@ export function Pagination({
 
       {visiblePages[visiblePages.length - 1] < pageCount && (
         <>
-          <span className="px-1 text-sm text-[#939393]">…</span>
+          <span className="px-1 text-sm text-muted">…</span>
           <button
             type="button"
             onClick={() => onChange(pageCount)}
-            className="flex size-8 items-center justify-center rounded-full text-sm font-medium text-[#060606]"
+            className="flex size-8 items-center justify-center rounded-full text-sm font-medium text-ink"
           >
             {pageCount}
           </button>
@@ -59,7 +59,7 @@ export function Pagination({
         type="button"
         onClick={() => onChange(Math.min(pageCount, page + 1))}
         aria-label="Next page"
-        className="flex size-8 items-center justify-center rounded-full border border-[#ececed] text-[#060606] disabled:opacity-40"
+        className="flex size-8 items-center justify-center rounded-full border border-hairline text-ink disabled:opacity-40"
         disabled={page === pageCount}
       >
         <ChevronRight size={16} />

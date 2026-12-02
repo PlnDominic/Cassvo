@@ -103,14 +103,14 @@ export default async function BusinessReviewsPage({ params }: { params: Promise<
               <ReviewCard key={i} review={review} />
             ))}
             {reviews.length === 0 && (
-              <p className="rounded-2xl bg-white p-10 text-center text-sm text-[#939393]">No reviews yet.</p>
+              <p className="rounded-2xl bg-white p-10 text-center text-sm text-muted">No reviews yet.</p>
             )}
           </div>
 
           <div className="flex flex-col gap-6">
             <ReviewInsights items={insights} />
             <div className="rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
-              <p className="mb-5 text-xs font-medium tracking-[0.01em] text-[#060606]">Ratings Distribution</p>
+              <p className="mb-5 text-xs font-medium tracking-[0.01em] text-ink">Ratings Distribution</p>
               <RatingsDonut segments={ratingSegments} total={business.reviewCount} />
             </div>
           </div>

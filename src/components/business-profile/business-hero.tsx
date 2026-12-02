@@ -49,11 +49,11 @@ export function BusinessHero({
 
       <div className="flex-1 rounded-2xl bg-white p-6 shadow-[6px_6px_54px_0px_rgba(0,0,0,0.04)]">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-medium text-[#060606]">{business.name}</h1>
+          <h1 className="text-2xl font-medium text-ink">{business.name}</h1>
           {business.verified && <Badge variant="green">Verified Business</Badge>}
           {business.featured && <Badge variant="amber">Featured</Badge>}
         </div>
-        <p className="mt-1 text-sm text-[#939393]">
+        <p className="mt-1 text-sm text-muted">
           {business.category} . {business.location}
         </p>
         <StarRating
@@ -62,13 +62,13 @@ export function BusinessHero({
           countSuffix=" Reviews"
           size={18}
           className="mt-3"
-          textClassName="text-[#060606]"
+          textClassName="text-ink"
         />
         <div className="mt-5 flex items-center gap-3">
           {business.socials.map((s) => (
             <div
               key={s}
-              className="flex size-11 items-center justify-center rounded-full bg-[#ececed] text-xs font-medium text-[#060606]"
+              className="flex size-11 items-center justify-center rounded-full bg-hairline text-xs font-medium text-ink"
             >
               {s}
             </div>

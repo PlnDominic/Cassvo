@@ -15,8 +15,8 @@ export function ReportMetaRow({ report }: { report: ReportDetail }) {
         <div key={item.label} className="flex items-center gap-3">
           <Avatar name={item.value} size={36} />
           <div>
-            <p className="text-sm font-medium text-[#060606]">{item.label}</p>
-            <p className="max-w-xs truncate text-xs text-[#939393]">{item.value}</p>
+            <p className="text-sm font-medium text-ink">{item.label}</p>
+            <p className="max-w-xs truncate text-xs text-muted">{item.value}</p>
           </div>
         </div>
       ))}

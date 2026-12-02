@@ -172,7 +172,7 @@ export function ModerationBoard({ reviews: initialReviews }: { reviews: Moderati
             />
           ))}
           {filtered.length === 0 && (
-            <p className="rounded-2xl bg-white p-6 text-center text-sm text-[#939393]">No reviews in this queue.</p>
+            <p className="rounded-2xl bg-white p-6 text-center text-sm text-muted">No reviews in this queue.</p>
           )}
         </div>
 
@@ -185,7 +185,7 @@ export function ModerationBoard({ reviews: initialReviews }: { reviews: Moderati
             error={actioningId === selected.id ? actionError : null}
           />
         ) : (
-          <div className="rounded-2xl bg-white p-6 text-center text-sm text-[#939393]">Select a review to moderate.</div>
+          <div className="rounded-2xl bg-white p-6 text-center text-sm text-muted">Select a review to moderate.</div>
         )}
       </div>
 

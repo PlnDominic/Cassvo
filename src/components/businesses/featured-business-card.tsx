@@ -23,15 +23,15 @@ export function FeaturedBusinessCard({
       <div className="flex items-start gap-3">
         <Star size={20} className="mt-0.5 shrink-0 text-amber-500" />
         <div>
-          <h3 className="text-base font-medium text-[#060606]">Featured Business Of the Week</h3>
-          <p className="text-sm text-[#606060]">Select 1-2 Businesses to feature on the mobile app this week</p>
+          <h3 className="text-base font-medium text-ink">Featured Business Of the Week</h3>
+          <p className="text-sm text-ink-soft">Select 1-2 Businesses to feature on the mobile app this week</p>
         </div>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
-          <p className="mb-1 text-sm font-medium text-[#060606]">Featured this week</p>
-          <p className="mb-3 text-xs text-[#939393]">
+          <p className="mb-1 text-sm font-medium text-ink">Featured this week</p>
+          <p className="mb-3 text-xs text-muted">
             {featured.length}/{maxFeatured} Businesses selected
           </p>
           <div className="flex flex-wrap gap-3">
@@ -62,7 +62,7 @@ export function FeaturedBusinessCard({
               <button
                 type="button"
                 onClick={onAdd}
-                className="flex h-[100px] w-[180px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#c9c9cb] text-sm font-medium text-[#939393] hover:border-brand-red hover:text-brand-red"
+                className="flex h-[100px] w-[180px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#c9c9cb] text-sm font-medium text-muted hover:border-brand-red hover:text-brand-red"
               >
                 <Plus size={20} />
                 Add Business
@@ -72,11 +72,11 @@ export function FeaturedBusinessCard({
         </div>
 
         <div className="lg:border-l lg:border-black/10 lg:pl-8">
-          <p className="mb-3 text-sm font-medium text-[#060606]">How it works</p>
+          <p className="mb-3 text-sm font-medium text-ink">How it works</p>
           <ul className="flex flex-col gap-2.5">
             {HOW_IT_WORKS.map((item) => (
-              <li key={item} className="flex items-start gap-2 text-sm text-[#606060]">
-                <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#939393]" />
+              <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
+                <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-muted" />
                 {item}
               </li>
             ))}

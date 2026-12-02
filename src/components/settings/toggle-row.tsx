@@ -16,8 +16,8 @@ export function ToggleRow({
   return (
     <div className="flex items-center justify-between gap-4 py-2.5">
       <div>
-        <p className="text-sm text-[#606060]">{label}</p>
-        {subtitle && <p className="text-xs text-[#939393]">{subtitle}</p>}
+        <p className="text-sm text-ink-soft">{label}</p>
+        {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
       </div>
       <ToggleSwitch checked={checked} onChange={onChange} label={label} />
     </div>

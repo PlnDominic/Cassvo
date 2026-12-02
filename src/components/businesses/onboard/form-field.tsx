@@ -8,12 +8,12 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
 export function FormField({ label, id, className, ...props }: FieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-[#060606]">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       <input
         id={id}
-        className={`h-[52px] w-full rounded-xl border border-[#ececed] bg-white px-4 text-sm font-medium text-[#060606] placeholder:text-[#939393] focus:border-brand-red focus:outline-none ${className ?? ""}`}
+        className={`h-[52px] w-full rounded-xl border border-hairline bg-white px-4 text-sm font-medium text-ink placeholder:text-muted focus:border-brand-red focus:outline-none ${className ?? ""}`}
         {...props}
       />
     </div>
@@ -29,13 +29,13 @@ interface SelectFieldProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export function SelectField({ label, id, options, className, ...props }: SelectFieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-[#060606]">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       <div className="relative">
         <select
           id={id}
-          className={`h-[52px] w-full appearance-none rounded-xl border border-[#ececed] bg-white px-4 pr-10 text-sm font-medium text-[#060606] focus:border-brand-red focus:outline-none ${className ?? ""}`}
+          className={`h-[52px] w-full appearance-none rounded-xl border border-hairline bg-white px-4 pr-10 text-sm font-medium text-ink focus:border-brand-red focus:outline-none ${className ?? ""}`}
           {...props}
         >
           {options.map((option) => {
@@ -48,7 +48,7 @@ export function SelectField({ label, id, options, className, ...props }: SelectF
             );
           })}
         </select>
-        <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#939393]" />
+        <ChevronDown size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted" />
       </div>
     </div>
   );
@@ -61,13 +61,13 @@ interface TextareaFieldProps extends TextareaHTMLAttributes<HTMLTextAreaElement>
 export function TextareaField({ label, id, className, ...props }: TextareaFieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-[#060606]">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       <textarea
         id={id}
         rows={6}
-        className={`w-full resize-none rounded-xl border border-[#ececed] bg-white px-4 py-3 text-sm font-medium text-[#060606] placeholder:text-[#939393] focus:border-brand-red focus:outline-none ${className ?? ""}`}
+        className={`w-full resize-none rounded-xl border border-hairline bg-white px-4 py-3 text-sm font-medium text-ink placeholder:text-muted focus:border-brand-red focus:outline-none ${className ?? ""}`}
         {...props}
       />
     </div>

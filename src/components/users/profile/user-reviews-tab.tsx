@@ -8,7 +8,7 @@ export function UserReviewsTab({ reviews }: { reviews: UserReview[] }) {
         <UserReviewRow key={i} review={review} />
       ))}
       {reviews.length === 0 && (
-        <p className="rounded-2xl bg-white p-6 text-center text-sm text-[#939393]">No reviews yet.</p>
+        <p className="rounded-2xl bg-white p-6 text-center text-sm text-muted">No reviews yet.</p>
       )}
     </div>
   );

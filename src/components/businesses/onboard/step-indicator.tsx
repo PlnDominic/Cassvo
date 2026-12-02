@@ -20,12 +20,12 @@ export function StepIndicator({ current }: { current: number }) {
           <div key={step} className="flex items-center gap-2.5">
             <span
               className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-medium ${
-                active || complete ? "bg-brand-red text-white" : "bg-[#ececed] text-[#939393]"
+                active || complete ? "bg-brand-red text-white" : "bg-hairline text-muted"
               }`}
             >
               {step}
             </span>
-            <span className={`text-sm font-medium ${active ? "text-brand-red" : "text-[#060606]"}`}>{label}</span>
+            <span className={`text-sm font-medium ${active ? "text-brand-red" : "text-ink"}`}>{label}</span>
           </div>
         );
       })}
