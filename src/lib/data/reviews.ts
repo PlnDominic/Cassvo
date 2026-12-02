@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { isMissingColumnError } from "@/lib/supabase/errors";
 import type { ModerationStatus } from "@/components/review-moderation/types";
 import { formatDate, formatRelative } from "@/lib/format";
 import { one } from "./util";
@@ -45,10 +46,6 @@ const REVIEW_FIELDS = `
  * reviews list go blank if the migration hasn't been run yet.
  */
 const REVIEW_SELECT = `${REVIEW_FIELDS.trim()}, is_rejected`;
-
-export function isMissingColumnError(error: { code?: string; message?: string } | null) {
-  return error?.code === "42703" || error?.code === "PGRST204" || Boolean(error?.message?.includes("is_rejected"));
-}
 
 function deriveStatus(isPending: boolean | null, isRejected: boolean | null | undefined): ModerationStatus {
   if (isRejected) return "rejected";
@@ -119,7 +116,7 @@ export async function getReviews(businessId?: string): Promise<ReviewRecord[]> {
 
   const { data, error } = await query;
 
-  if (error && isMissingColumnError(error)) {
+  if (error && isMissingColumnError(error, "is_rejected")) {
     // 004_review_moderation.sql hasn't been run yet — retry without is_rejected.
     let fallback = supabase.from("reviews").select(REVIEW_FIELDS).order("created_at", { ascending: false });
     if (businessId) fallback = fallback.eq("business_id", businessId);
@@ -147,7 +144,7 @@ export async function getReviewCounts() {
   // normal select does. Check with one cheap real select first instead of
   // relying on parsing a HEAD response's (nonexistent) error body.
   const canary = await supabase.from("reviews").select("is_rejected").limit(1);
-  const hasIsRejected = !isMissingColumnError(canary.error);
+  const hasIsRejected = !isMissingColumnError(canary.error, "is_rejected");
 
   if (!hasIsRejected) {
     const [total, pending, approved, ratings] = await Promise.all([

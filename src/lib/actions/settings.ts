@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
 import { getSiteOrigin } from "@/lib/site-origin";
 import { createClient } from "@/lib/supabase/server";
+import { isMissingTableError } from "@/lib/supabase/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
 import { markCurrentSessionVerified } from "@/lib/auth/login-code";
@@ -15,11 +16,6 @@ const SETTINGS_NOT_READY: ActionResult = {
   ok: false,
   message: "Settings aren't set up yet — run supabase/proposed/006_platform_settings.sql first.",
 };
-
-/** True for a Postgres "relation does not exist" or PostgREST's schema-cache equivalent. */
-function isMissingTableError(error: { code?: string; message?: string } | null) {
-  return error?.code === "42P01" || error?.code === "PGRST205" || Boolean(error?.message?.includes("platform_settings"));
-}
 
 /**
  * Persists one section of the platform settings row (see
@@ -67,7 +63,7 @@ export async function savePlatformSettings<K extends SettingsSectionKey>(
     .eq("id", true);
 
   if (error) {
-    if (isMissingTableError(error)) return SETTINGS_NOT_READY;
+    if (isMissingTableError(error, "platform_settings")) return SETTINGS_NOT_READY;
     console.error("savePlatformSettings:", error.message);
     return { ok: false, message: error.message };
   }

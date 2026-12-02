@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { isMissingColumnError } from "@/lib/data/reviews";
+import { isMissingColumnError } from "@/lib/supabase/errors";
 import { getCallerAdmin } from "@/lib/auth/require-admin";
 import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
 
@@ -53,7 +53,7 @@ export async function approveReview(id: string): Promise<ActionResult> {
     .update({ is_pending: false, is_rejected: false, is_verified: true }, { count: "exact" })
     .eq("id", id);
 
-  if (error && isMissingColumnError(error)) {
+  if (error && isMissingColumnError(error, "is_rejected")) {
     ({ error, count } = await supabase
       .from("reviews")
       .update({ is_pending: false, is_verified: true }, { count: "exact" })
@@ -90,7 +90,7 @@ export async function rejectReview(id: string): Promise<ActionResult> {
     .eq("id", id);
 
   if (error) {
-    if (isMissingColumnError(error)) return REJECT_NOT_READY;
+    if (isMissingColumnError(error, "is_rejected")) return REJECT_NOT_READY;
     console.error("rejectReview:", error.message);
     return { ok: false, message: error.message };
   }
@@ -115,7 +115,7 @@ export async function approveAllPending(): Promise<ActionResult> {
     .eq("is_pending", true)
     .eq("is_rejected", false);
 
-  if (error && isMissingColumnError(error)) {
+  if (error && isMissingColumnError(error, "is_rejected")) {
     ({ error, count } = await supabase
       .from("reviews")
       .update({ is_pending: false, is_verified: true }, { count: "exact" })

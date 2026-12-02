@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { isMissingTableError } from "@/lib/supabase/errors";
 import type { AdminUser } from "@/components/settings/admin-users-table";
 import type { LoginActivityRow } from "@/components/profile/types";
 import type { ActiveSession } from "@/components/settings/types";
@@ -86,11 +87,6 @@ export async function getCurrentAdmin(): Promise<AdminProfile | null> {
   };
 }
 
-/** True for a Postgres "relation does not exist" or PostgREST's schema-cache equivalent. */
-function isMissingLoginActivityTable(error: { code?: string; message?: string } | null) {
-  return error?.code === "42P01" || error?.code === "PGRST205" || Boolean(error?.message?.includes("login_activity"));
-}
-
 /**
  * Profile page's "Recent Login Activity" table, scoped to one admin —
  * see supabase/proposed/002_login_activity.sql for the table this reads
@@ -111,7 +107,7 @@ export async function getLoginActivity(adminId: string): Promise<LoginActivityRo
     .limit(10);
 
   if (error) {
-    if (!isMissingLoginActivityTable(error)) console.error("getLoginActivity:", error.message);
+    if (!isMissingTableError(error, "login_activity")) console.error("getLoginActivity:", error.message);
     return [];
   }
 
@@ -142,7 +138,7 @@ export async function getActiveSessions(limit = 5): Promise<ActiveSession[]> {
     .limit(limit);
 
   if (error) {
-    if (!isMissingLoginActivityTable(error)) console.error("getActiveSessions:", error.message);
+    if (!isMissingTableError(error, "login_activity")) console.error("getActiveSessions:", error.message);
     return [];
   }
 

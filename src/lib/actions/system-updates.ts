@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { isMissingTableError } from "@/lib/supabase/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
 import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
@@ -12,10 +13,6 @@ const NOT_READY: ActionResult = {
   ok: false,
   message: "System updates aren't set up yet — run supabase/proposed/007_system_updates.sql first.",
 };
-
-function isMissingTableError(error: { code?: string; message?: string } | null) {
-  return error?.code === "42P01" || error?.code === "PGRST205" || Boolean(error?.message?.includes("system_updates"));
-}
 
 /**
  * Fans a system update out to every mobile app user as a real
@@ -99,7 +96,7 @@ export async function postSystemUpdate(title: string, description: string): Prom
     .single();
 
   if (error) {
-    if (isMissingTableError(error)) return NOT_READY;
+    if (isMissingTableError(error, "system_updates")) return NOT_READY;
     console.error("postSystemUpdate:", error.message);
     return { ok: false, message: error.message };
   }
