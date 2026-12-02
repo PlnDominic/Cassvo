@@ -4,12 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
-import type { ActionResult } from "./settings";
-
-const NOT_CONFIGURED: ActionResult = {
-  ok: false,
-  message: "Supabase is not configured yet — changes cannot be saved.",
-};
+import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
 
 const NOT_ADMIN_ROLE: ActionResult = { ok: false, message: NOT_ADMIN_ROLE_MESSAGE };
 

@@ -3,7 +3,7 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSiteOrigin } from "@/lib/site-origin";
-import type { ActionResult } from "./settings";
+import type { ActionResult } from "@/lib/action-result";
 
 // Same message whether or not the email is an admin's, so this form can't
 // be used to find out which emails have admin accounts.

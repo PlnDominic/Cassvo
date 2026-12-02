@@ -1,17 +1,16 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { sendLoginCode, verifyLoginCode, type LoginCodeResult } from "@/lib/auth/login-code";
+import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
+import { sendLoginCode, verifyLoginCode } from "@/lib/auth/login-code";
 
-const NOT_CONFIGURED: LoginCodeResult = { ok: false, message: "Supabase isn't configured." };
-
-export async function resendLoginCode(): Promise<LoginCodeResult> {
+export async function resendLoginCode(): Promise<ActionResult> {
   const supabase = await createClient();
   if (!supabase) return NOT_CONFIGURED;
   return sendLoginCode(supabase);
 }
 
-export async function submitLoginCode(code: string): Promise<LoginCodeResult> {
+export async function submitLoginCode(code: string): Promise<ActionResult> {
   const supabase = await createClient();
   if (!supabase) return NOT_CONFIGURED;
   return verifyLoginCode(supabase, code);

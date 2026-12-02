@@ -1,5 +1,6 @@
 import { createClient as createSupabaseClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { ActionResult } from "@/lib/action-result";
 
 /**
  * Server-only. Sends and checks the emailed sign-in code for Settings ->
@@ -14,11 +15,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 const RESEND_COOLDOWN_SECONDS = 60;
 const MAX_ATTEMPTS = 5;
-
-export interface LoginCodeResult {
-  ok: boolean;
-  message: string;
-}
 
 /** A throwaway anon client: OTP calls on it must never touch the caller's own cookie session. */
 function createOtpClient() {
@@ -61,7 +57,7 @@ export async function hasPendingLoginCode(supabase: SupabaseClient): Promise<boo
   return Boolean(data?.code_sent_at);
 }
 
-export async function sendLoginCode(supabase: SupabaseClient): Promise<LoginCodeResult> {
+export async function sendLoginCode(supabase: SupabaseClient): Promise<ActionResult> {
   const context = await getSessionContext(supabase);
   if (!context) return { ok: false, message: "Your session has expired. Sign in again." };
 
@@ -111,7 +107,7 @@ export async function sendLoginCode(supabase: SupabaseClient): Promise<LoginCode
   return { ok: true, message: `Code sent to ${context.email}` };
 }
 
-export async function verifyLoginCode(supabase: SupabaseClient, codeInput: string): Promise<LoginCodeResult> {
+export async function verifyLoginCode(supabase: SupabaseClient, codeInput: string): Promise<ActionResult> {
   const code = codeInput.replace(/\s/g, "");
   if (!/^\d{6,10}$/.test(code)) return { ok: false, message: "Enter the code from the email." };
 
@@ -175,7 +171,7 @@ export async function verifyLoginCode(supabase: SupabaseClient, codeInput: strin
  * the admin switching Login Verification on, so they aren't bounced out
  * of the session they're using to change the setting.
  */
-export async function markCurrentSessionVerified(supabase: SupabaseClient): Promise<LoginCodeResult> {
+export async function markCurrentSessionVerified(supabase: SupabaseClient): Promise<ActionResult> {
   const context = await getSessionContext(supabase);
   const adminClient = createAdminClient();
   if (!context || !adminClient) return { ok: false, message: "Couldn't confirm your current session." };

@@ -7,7 +7,7 @@ import { BusinessTabs, type BusinessTab } from "./business-tabs";
 import { BusinessesToolbar } from "./businesses-toolbar";
 import { BusinessesTable } from "./businesses-table";
 import { deleteBusiness, deleteBusinesses } from "@/lib/actions/businesses";
-import type { ActionResult } from "@/lib/actions/settings";
+import type { ActionResult } from "@/lib/action-result";
 import type { Business, BusinessStatus } from "./types";
 
 const MAX_FEATURED = 2;

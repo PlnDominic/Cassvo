@@ -5,7 +5,7 @@ import { Check, TriangleAlert } from "lucide-react";
 import { UserTabs, type UserTab } from "./user-tabs";
 import { UsersTable } from "./users-table";
 import { deleteUser } from "@/lib/actions/users";
-import type { ActionResult } from "@/lib/actions/settings";
+import type { ActionResult } from "@/lib/action-result";
 import type { UserRow } from "./types";
 
 export function UsersBoard({ users: initialUsers }: { users: UserRow[] }) {

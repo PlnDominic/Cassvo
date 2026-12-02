@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { Check, Loader2, TriangleAlert } from "lucide-react";
-import type { ActionResult } from "@/lib/actions/settings";
+import type { ActionResult } from "@/lib/action-result";
 
 export function SaveChangesButton({
   onSave,

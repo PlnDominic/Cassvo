@@ -5,17 +5,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getRateLimitConfig } from "@/lib/auth/rate-limit";
 import { getLoginVerificationStatus, VERIFY_LOGIN_PATH } from "@/lib/auth/login-verification-status";
 import { sendLoginCode } from "@/lib/auth/login-code";
-import type { ActionResult } from "./settings";
+import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
 
 export interface LoginResult extends ActionResult {
   /** Where to go next; the verify-code screen when Login Verification is on. */
   next?: string;
 }
-
-const NOT_CONFIGURED: ActionResult = {
-  ok: false,
-  message: "Supabase is not configured yet — changes cannot be saved.",
-};
 
 // Deliberately the same wording for "wrong password" and "correct
 // password but not an admin" — a distinct message for the second case

@@ -8,7 +8,7 @@ import { SettingsSelect } from "./settings-select";
 import { PermissionToggle } from "./permission-toggle";
 import { inviteAdmin, removeAdmin, setAdminActive } from "@/lib/actions/settings";
 import { ADMIN_PERMISSIONS, ADMIN_ROLES } from "@/lib/settings-schema";
-import type { ActionResult } from "@/lib/actions/settings";
+import type { ActionResult } from "@/lib/action-result";
 
 const DEFAULT_PERMISSIONS = ["Reviews", "Businesses", "Users", "Reports"];
 
