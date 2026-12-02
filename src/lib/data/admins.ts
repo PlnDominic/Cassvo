@@ -34,24 +34,6 @@ export async function getAdminUsers(): Promise<AdminUser[]> {
   }));
 }
 
-/** Names available in the "Assign Moderator" picker. */
-export async function getModerators(): Promise<string[]> {
-  const supabase = await createClient();
-  if (!supabase) return [];
-
-  const { data, error } = await supabase
-    .from("admin_users")
-    .select("full_name")
-    .eq("active", true)
-    .order("full_name");
-
-  if (error) {
-    console.error("getModerators:", error.message);
-    return [];
-  }
-  return (data ?? []).map((row) => row.full_name);
-}
-
 export interface AdminProfile {
   id: string;
   name: string;

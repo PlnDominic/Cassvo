@@ -41,12 +41,6 @@ export function formatShortDate(timestamp: string | null | undefined): string {
   return new Intl.DateTimeFormat("en-GB").format(date);
 }
 
-/** Compact number for stat tiles: 1,284 / 12.9K / 4.2M */
-export function formatCompact(value: number | null | undefined): string {
-  if (value === null || value === undefined) return "—";
-  return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(value);
-}
-
 export function formatNumber(value: number | null | undefined): string {
   if (value === null || value === undefined) return "—";
   return value.toLocaleString();

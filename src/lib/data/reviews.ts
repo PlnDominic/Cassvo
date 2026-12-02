@@ -213,21 +213,3 @@ export async function getBusinessRatingBreakdown(businessId: string) {
     return { stars, count, percent: Math.round((count / total) * 100) };
   });
 }
-
-export async function getRatingBreakdown() {
-  const supabase = await createClient();
-  const empty = [5, 4, 3, 2, 1].map((stars) => ({ stars, count: 0, percent: 0 }));
-  if (!supabase) return empty;
-
-  const { data, error } = await supabase.from("reviews").select("rating").eq("is_pending", false);
-  if (error || !data?.length) {
-    if (error) console.error("getRatingBreakdown:", error.message);
-    return empty;
-  }
-
-  const total = data.length;
-  return [5, 4, 3, 2, 1].map((stars) => {
-    const count = data.filter((r) => Math.round(Number(r.rating)) === stars).length;
-    return { stars, count, percent: Math.round((count / total) * 100) };
-  });
-}

@@ -255,31 +255,6 @@ export async function removeAdmin(id: string): Promise<ActionResult> {
   return { ok: true, message: "Admin removed" };
 }
 
-/**
- * Admin-only — a moderator shouldn't be able to change anyone's role
- * (including promoting themselves to admin).
- */
-export async function updateAdminRole(id: string, role: string): Promise<ActionResult> {
-  if (role !== "admin" && role !== "moderator") return { ok: false, message: "Invalid role." };
-
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
-
-  const { error } = await supabase.from("admin_users").update({ role }).eq("id", id);
-
-  if (error) {
-    console.error("updateAdminRole:", error.message);
-    return { ok: false, message: error.message };
-  }
-
-  revalidatePath("/settings");
-  return { ok: true, message: "Role updated" };
-}
-
 /** Admin-only — a moderator shouldn't be able to activate/deactivate anyone. */
 export async function setAdminActive(id: string, active: boolean): Promise<ActionResult> {
   const supabase = await createClient();
