@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import Link from "next/link";
@@ -20,7 +20,7 @@ function radiusFor(businessCount: number, max: number) {
 /** Re-centers the map when the marker set changes (e.g. a fresh data load). */
 function FitToMarkers({ markers }: { markers: BusinessMapMarker[] }) {
   const map = useMap();
-  useMemo(() => {
+  useEffect(() => {
     if (markers.length === 0) return;
     if (markers.length === 1) {
       map.setView([markers[0].lat, markers[0].lng], 13);
@@ -28,8 +28,7 @@ function FitToMarkers({ markers }: { markers: BusinessMapMarker[] }) {
     }
     const bounds = markers.map((m) => [m.lat, m.lng] as [number, number]);
     map.fitBounds(bounds, { padding: [32, 32], maxZoom: 13 });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [markers]);
+  }, [map, markers]);
   return null;
 }
 
