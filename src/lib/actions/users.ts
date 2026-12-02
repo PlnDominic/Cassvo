@@ -1,12 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
-import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
-
-const NOT_ADMIN_ROLE: ActionResult = { ok: false, message: NOT_ADMIN_ROLE_MESSAGE };
+import { requireAdmin } from "@/lib/auth/require-admin";
+import type { ActionResult } from "@/lib/action-result";
 
 /**
  * Deletes a member's account — the admin-side fix for "the mobile app
@@ -24,12 +21,8 @@ const NOT_ADMIN_ROLE: ActionResult = { ok: false, message: NOT_ADMIN_ROLE_MESSAG
  * account that still has data attached to it.
  */
 export async function deleteUser(id: string): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
 
   const adminClient = createAdminClient();
   if (!adminClient) {

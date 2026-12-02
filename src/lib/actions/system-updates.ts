@@ -1,13 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { isMissingTableError } from "@/lib/supabase/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
-import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
-
-const NOT_ADMIN_ROLE: ActionResult = { ok: false, message: NOT_ADMIN_ROLE_MESSAGE };
+import { requireAdmin } from "@/lib/auth/require-admin";
+import type { ActionResult } from "@/lib/action-result";
 
 const NOT_READY: ActionResult = {
   ok: false,
@@ -78,12 +75,9 @@ export async function postSystemUpdate(title: string, description: string): Prom
   if (!trimmedTitle) return { ok: false, message: "Enter a title." };
   const trimmedDescription = description.trim();
 
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
+  const { supabase, caller } = gate;
 
   const { data, error } = await supabase
     .from("system_updates")

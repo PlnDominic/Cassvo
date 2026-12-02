@@ -1,16 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
+import type { ActionResult } from "@/lib/action-result";
 import { getSiteOrigin } from "@/lib/site-origin";
-import { createClient } from "@/lib/supabase/server";
 import { isMissingTableError } from "@/lib/supabase/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
+import { requireAdmin } from "@/lib/auth/require-admin";
 import { markCurrentSessionVerified } from "@/lib/auth/login-code";
 import type { PlatformSettings, SecuritySettings, SettingsSectionKey } from "@/lib/settings-schema";
-
-const NOT_ADMIN_ROLE: ActionResult = { ok: false, message: NOT_ADMIN_ROLE_MESSAGE };
 
 const SETTINGS_NOT_READY: ActionResult = {
   ok: false,
@@ -26,19 +23,16 @@ const SETTINGS_NOT_READY: ActionResult = {
  * admin_users row," never role, so platform_settings' own RLS UPDATE
  * policy is gated on is_super_admin() instead — but that's enforced here
  * too, in application code, since this is also where the friendlier
- * NOT_ADMIN_ROLE_MESSAGE comes from (RLS alone would just report 0 rows
+ * role-specific message comes from (RLS alone would just report 0 rows
  * changed, indistinguishable from "this table doesn't exist yet").
  */
 export async function savePlatformSettings<K extends SettingsSectionKey>(
   section: K,
   values: PlatformSettings[K],
 ): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   if (section === "security" && (values as SecuritySettings).authentication.loginEmailCode) {
     const { data: status, error: statusError } = await supabase.rpc("login_verification_status");
@@ -136,12 +130,8 @@ export async function inviteAdmin(input: {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, message: "Enter a valid email address." };
   if (input.role !== "admin" && input.role !== "moderator") return { ok: false, message: "Select a role." };
 
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
 
   const adminClient = createAdminClient();
   if (!adminClient) {
@@ -224,12 +214,9 @@ async function promoteExistingUserToAdmin(
 
 /** Admin-only — a moderator shouldn't be able to remove anyone. */
 export async function removeAdmin(id: string): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   const { error } = await supabase.from("admin_users").delete().eq("id", id);
 
@@ -244,12 +231,9 @@ export async function removeAdmin(id: string): Promise<ActionResult> {
 
 /** Admin-only — a moderator shouldn't be able to activate/deactivate anyone. */
 export async function setAdminActive(id: string, active: boolean): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   const { error } = await supabase.from("admin_users").update({ active }).eq("id", id);
 
@@ -266,12 +250,9 @@ export async function setAdminActive(id: string, active: boolean): Promise<Actio
 
 /** Ends one recorded admin session. Admin-only — a moderator shouldn't be able to revoke anyone's session. */
 export async function revokeSession(id: string): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   const { error } = await supabase.from("login_activity").delete().eq("id", id);
 

@@ -1,25 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { isMissingColumnError } from "@/lib/supabase/errors";
-import { getCallerAdmin } from "@/lib/auth/require-admin";
-import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
+import { requireAnyAdmin } from "@/lib/auth/require-admin";
+import type { ActionResult } from "@/lib/action-result";
 
-const NOT_ADMIN: ActionResult = { ok: false, message: "You don't have admin access." };
-
-/**
- * reviews' own "Admins can moderate reviews" RLS policy (is_admin(),
- * supabase/proposed/004_review_moderation.sql) already enforces this —
- * this app-level check is a backstop, not the primary gate. Unlike the
- * admin-only actions in settings.ts, moderators ARE meant to reach these:
- * this only confirms the caller is *some* active admin_users row, not a
- * specific role.
- */
-async function requireAnyAdmin(supabase: NonNullable<Awaited<ReturnType<typeof createClient>>>) {
-  const caller = await getCallerAdmin(supabase);
-  return caller ? null : NOT_ADMIN;
-}
+// Moderators are meant to reach every action here, so these use
+// requireAnyAdmin(). reviews' own "Admins can moderate reviews" RLS policy
+// (supabase/proposed/004_review_moderation.sql) is the primary gate; the
+// app-level check is a backstop.
 
 const REJECT_NOT_READY: ActionResult = {
   ok: false,
@@ -43,10 +32,9 @@ function revalidateModeration() {
  * moderation dashboard's own status tabs read those.
  */
 export async function approveReview(id: string): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-  const denied = await requireAnyAdmin(supabase);
-  if (denied) return denied;
+  const gate = await requireAnyAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   let { error, count } = await supabase
     .from("reviews")
@@ -79,10 +67,9 @@ export async function approveReview(id: string): Promise<ActionResult> {
  * it can never be mistaken for an approved review. Needs reviews.is_rejected.
  */
 export async function rejectReview(id: string): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-  const denied = await requireAnyAdmin(supabase);
-  if (denied) return denied;
+  const gate = await requireAnyAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   const { error, count } = await supabase
     .from("reviews")
@@ -104,10 +91,9 @@ export async function rejectReview(id: string): Promise<ActionResult> {
 
 /** Approves every currently-pending, non-rejected review. Same is_verified fix and is_rejected fallback as approveReview. */
 export async function approveAllPending(): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-  const denied = await requireAnyAdmin(supabase);
-  if (denied) return denied;
+  const gate = await requireAnyAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   let { error, count } = await supabase
     .from("reviews")

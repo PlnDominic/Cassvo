@@ -1,12 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getCallerAdmin, NOT_ADMIN_ROLE_MESSAGE } from "@/lib/auth/require-admin";
-import { NOT_CONFIGURED, type ActionResult } from "@/lib/action-result";
-
-const NOT_ADMIN_ROLE: ActionResult = { ok: false, message: NOT_ADMIN_ROLE_MESSAGE };
+import { requireAdmin } from "@/lib/auth/require-admin";
+import type { ActionResult } from "@/lib/action-result";
 
 export interface CreateBusinessInput {
   name: string;
@@ -70,12 +67,9 @@ export async function createBusiness(input: CreateBusinessInput): Promise<Create
   if (!name) return { ok: false, message: "Business name is required." };
   if (!cityArea) return { ok: false, message: "City/Area is required." };
 
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
+  const { supabase } = gate;
 
   const adminClient = createAdminClient();
   if (!adminClient) {
@@ -157,12 +151,8 @@ export async function updateBusiness(id: string, input: EditBusinessInput): Prom
   if (!name) return { ok: false, message: "Business name is required." };
   if (!cityArea) return { ok: false, message: "City/Area is required." };
 
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
 
   const adminClient = createAdminClient();
   if (!adminClient) {
@@ -244,18 +234,8 @@ export interface BatchCoverResult {
  * forty-nine rather than roll the whole batch back.
  */
 export async function batchSetBusinessCovers(updates: BatchCoverUpdate[]): Promise<BatchCoverResult[]> {
-  const supabase = await createClient();
-  if (!supabase) {
-    return updates.map((u) => ({ businessId: u.businessId, ok: false, message: NOT_CONFIGURED.message }));
-  }
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) {
-    return updates.map((u) => ({ businessId: u.businessId, ok: false, message: "You don't have admin access." }));
-  }
-  if (caller.role !== "admin") {
-    return updates.map((u) => ({ businessId: u.businessId, ok: false, message: NOT_ADMIN_ROLE_MESSAGE }));
-  }
+  const gate = await requireAdmin();
+  if (!gate.ok) return updates.map((u) => ({ businessId: u.businessId, ok: false, message: gate.message }));
 
   const adminClient = createAdminClient();
   if (!adminClient) {
@@ -296,12 +276,8 @@ export async function batchSetBusinessCovers(updates: BatchCoverUpdate[]): Promi
  * real schema's cascade rules.
  */
 export async function deleteBusiness(id: string): Promise<ActionResult> {
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
 
   const adminClient = createAdminClient();
   if (!adminClient) {
@@ -323,12 +299,8 @@ export async function deleteBusiness(id: string): Promise<ActionResult> {
 export async function deleteBusinesses(ids: string[]): Promise<ActionResult> {
   if (ids.length === 0) return { ok: false, message: "No businesses selected." };
 
-  const supabase = await createClient();
-  if (!supabase) return NOT_CONFIGURED;
-
-  const caller = await getCallerAdmin(supabase);
-  if (!caller) return { ok: false, message: "You don't have admin access." };
-  if (caller.role !== "admin") return NOT_ADMIN_ROLE;
+  const gate = await requireAdmin();
+  if (!gate.ok) return gate;
 
   const adminClient = createAdminClient();
   if (!adminClient) {
