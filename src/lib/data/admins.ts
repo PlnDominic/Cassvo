@@ -1,8 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { isMissingTableError } from "@/lib/supabase/errors";
-import type { AdminUser } from "@/components/settings/admin-users-table";
-import type { LoginActivityRow } from "@/components/profile/types";
-import type { ActiveSession } from "@/components/settings/types";
+import type { AdminUser } from "@/lib/types/admins";
+import type { LoginActivityRow } from "@/lib/types/admins";
+import type { ActiveSession } from "@/lib/types/admins";
 import { formatRelative } from "@/lib/format";
 
 const ROLE_LABEL: Record<string, string> = {

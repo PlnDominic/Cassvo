@@ -4,15 +4,7 @@ import { Trash2 } from "lucide-react";
 import { Avatar } from "../dashboard/avatar";
 import { Badge } from "../ui/badge";
 import { ToggleSwitch } from "../ui/toggle-switch";
-
-export interface AdminUser {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-  active: boolean;
-  lastActive: string;
-}
+import type { AdminUser } from "@/lib/types/admins";
 
 export function AdminUsersTable({
   admins,

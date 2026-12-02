@@ -1,5 +1,5 @@
 import { Star, X, Plus, CheckCircle2 } from "lucide-react";
-import type { Business } from "./types";
+import type { Business } from "@/lib/types/businesses";
 
 const HOW_IT_WORKS = [
   "Featured businesses will appear on the discovery page on the mobile app",

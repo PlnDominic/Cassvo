@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { Check, Loader2, TriangleAlert } from "lucide-react";
-import { AdminUsersTable, type AdminUser } from "./admin-users-table";
+import { AdminUsersTable } from "./admin-users-table";
+import { type AdminUser } from "@/lib/types/admins";
 import { SettingsField } from "./settings-field";
 import { SettingsSelect } from "./settings-select";
 import { PermissionToggle } from "./permission-toggle";

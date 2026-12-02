@@ -1,5 +1,5 @@
 import { Badge } from "../ui/badge";
-import type { ReportKind } from "./types";
+import type { ReportKind } from "@/lib/types/reports";
 
 const CONFIG: Record<ReportKind, { label: string; variant: "red" | "amber" }> = {
   review: { label: "Review Report", variant: "red" },

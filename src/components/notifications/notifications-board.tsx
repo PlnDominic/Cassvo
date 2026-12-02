@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { NotificationsToolbar } from "./notifications-toolbar";
 import { NotificationRow } from "./notification-row";
-import type { NotificationItem } from "./types";
+import type { NotificationItem } from "@/lib/types/notifications";
 
 export function NotificationsBoard({
   today,

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { DraftFilterPills, type DraftFilter } from "./draft-filter-pills";
 import { DraftsTable } from "./drafts-table";
 import { Pagination } from "../../review-moderation/pagination";
-import type { BusinessDraft } from "./types";
+import type { BusinessDraft } from "@/lib/types/businesses";
 
 const PAGE_SIZE = 10;
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { VerificationBadge, BusinessStatusBadge } from "./status-badges";
 import { RowActionsMenu } from "../ui/row-actions-menu";
-import type { Business, BusinessStatus } from "./types";
+import type { Business, BusinessStatus } from "@/lib/types/businesses";
 
 export function BusinessesTable({
   businesses,

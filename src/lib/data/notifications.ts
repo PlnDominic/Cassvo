@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getRateLimitConfig } from "@/lib/auth/rate-limit";
-import type { NotificationItem, NotificationBadgeVariant } from "@/components/notifications/types";
+import type { NotificationItem, NotificationBadgeVariant } from "@/lib/types/notifications";
 import { formatRelative } from "@/lib/format";
 import { one } from "./util";
 import { resolveNames } from "./reports";

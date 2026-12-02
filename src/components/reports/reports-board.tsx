@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { ReportsToolbar } from "./reports-toolbar";
 import { ReportsTable } from "./reports-table";
-import type { ReportRow, ReportTypeFilter, ReportDateFilter } from "./types";
+import type { ReportTypeFilter, ReportDateFilter } from "./types";
+import type { ReportRow } from "@/lib/types/reports";
 
 /** Mirrors moderation-board.tsx's withinMonth() — same shape, different option labels ("Today" instead of "This Year"). */
 function withinDateFilter(createdAt: string, filter: ReportDateFilter): boolean {

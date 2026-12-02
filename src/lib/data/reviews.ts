@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { isMissingColumnError } from "@/lib/supabase/errors";
-import type { ModerationStatus } from "@/components/review-moderation/types";
+import type { ModerationStatus } from "@/lib/types/review-moderation";
 import { formatDate, formatRelative } from "@/lib/format";
 import { one } from "./util";
 

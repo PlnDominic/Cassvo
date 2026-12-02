@@ -6,7 +6,7 @@ import { ModerationToolbar } from "./moderation-toolbar";
 import { ModerationListItem } from "./moderation-list-item";
 import { ModerationDetailPanel } from "./moderation-detail-panel";
 import { Pagination } from "./pagination";
-import type { ModerationReview } from "./types";
+import type { ModerationReview } from "@/lib/types/review-moderation";
 import { approveAllPending, approveReview, rejectReview } from "@/lib/actions/reviews";
 
 const PAGE_SIZE = 10;

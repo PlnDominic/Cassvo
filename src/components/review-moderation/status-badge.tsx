@@ -1,5 +1,5 @@
 import { Badge } from "../ui/badge";
-import type { ModerationStatus } from "./types";
+import type { ModerationStatus } from "@/lib/types/review-moderation";
 
 const STATUS_CONFIG: Record<ModerationStatus, { label: string; variant: "amber" | "green" | "red" }> = {
   pending: { label: "Pending", variant: "amber" },

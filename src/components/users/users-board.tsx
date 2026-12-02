@@ -6,7 +6,7 @@ import { UserTabs, type UserTab } from "./user-tabs";
 import { UsersTable } from "./users-table";
 import { deleteUser } from "@/lib/actions/users";
 import type { ActionResult } from "@/lib/action-result";
-import type { UserRow } from "./types";
+import type { UserRow } from "@/lib/types/users";
 
 export function UsersBoard({ users: initialUsers }: { users: UserRow[] }) {
   const [tab, setTab] = useState<UserTab>("all");

@@ -2,7 +2,7 @@ import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { AdminWelcomeBanner } from "@/components/layout/admin-welcome-banner";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { ModerationBoard } from "@/components/review-moderation/moderation-board";
-import type { ModerationReview } from "@/components/review-moderation/types";
+import type { ModerationReview } from "@/lib/types/review-moderation";
 import { getReviews, getReviewCounts } from "@/lib/data/reviews";
 import { getPlatformSettings } from "@/lib/data/settings";
 import { findDuplicateReviewIds, findRatingBurstReviewIds, type ReviewFlag } from "@/lib/moderation-risk";

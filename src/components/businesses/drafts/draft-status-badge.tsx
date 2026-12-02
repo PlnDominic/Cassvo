@@ -1,5 +1,5 @@
 import { Badge } from "../../ui/badge";
-import type { DraftStatus } from "./types";
+import type { DraftStatus } from "@/lib/types/businesses";
 
 const CONFIG: Record<DraftStatus, { label: string; variant: "amber" | "red" | "gray" }> = {
   "in-progress": { label: "In Progress", variant: "amber" },

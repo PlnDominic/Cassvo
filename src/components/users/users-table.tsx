@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Avatar } from "../dashboard/avatar";
 import { UserStatusBadge } from "./user-status-badge";
 import { RowActionsMenu } from "../ui/row-actions-menu";
-import type { UserRow } from "./types";
+import type { UserRow } from "@/lib/types/users";
 
 export function UsersTable({
   users,

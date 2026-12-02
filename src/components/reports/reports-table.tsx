@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { ReportKindBadge } from "./report-kind-badge";
-import type { ReportRow } from "./types";
+import type { ReportRow } from "@/lib/types/reports";
 
 export function ReportsTable({
   reports,

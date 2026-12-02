@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
-import type { Business, BusinessStatus } from "@/components/businesses/types";
-import type { BusinessDraft } from "@/components/businesses/drafts/types";
+import type { Business, BusinessStatus } from "@/lib/types/businesses";
+import type { BusinessDraft } from "@/lib/types/businesses";
 import { one } from "./util";
 
 /**

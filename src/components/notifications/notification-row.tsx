@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Avatar } from "../dashboard/avatar";
 import { Badge } from "../ui/badge";
-import type { NotificationItem } from "./types";
+import type { NotificationItem } from "@/lib/types/notifications";
 
 export function NotificationRow({ notification, onView }: { notification: NotificationItem; onView: () => void }) {
   return (

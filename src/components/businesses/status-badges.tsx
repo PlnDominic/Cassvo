@@ -1,5 +1,5 @@
 import { Badge } from "../ui/badge";
-import type { BusinessStatus } from "./types";
+import type { BusinessStatus } from "@/lib/types/businesses";
 
 const VERIFICATION: Record<BusinessStatus, { label: string; variant: "green" | "amber" | "red" }> = {
   confirmed: { label: "Confirmed", variant: "green" },

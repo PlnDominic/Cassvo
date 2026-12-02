@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { downloadCsv } from "@/lib/download-csv";
-import type { LoginActivityRow } from "./types";
+import type { LoginActivityRow } from "@/lib/types/admins";
 
 export function ProfileActions({ loginActivity }: { loginActivity: LoginActivityRow[] }) {
   const [message, setMessage] = useState<string | null>(null);

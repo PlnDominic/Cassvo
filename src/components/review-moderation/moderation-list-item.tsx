@@ -3,7 +3,7 @@ import { tagIcon } from "../reviews/tag-icon";
 import { Avatar } from "../dashboard/avatar";
 import { ModerationStatusBadge } from "./status-badge";
 import { ReviewFlagBadges } from "./review-flag-badges";
-import type { ModerationReview } from "./types";
+import type { ModerationReview } from "@/lib/types/review-moderation";
 
 export function ModerationListItem({
   review,

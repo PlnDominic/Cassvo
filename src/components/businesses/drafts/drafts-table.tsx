@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Pencil, Trash2 } from "lucide-react";
 import { ProgressBar } from "./progress-bar";
 import { DraftStatusBadge } from "./draft-status-badge";
-import type { BusinessDraft } from "./types";
+import type { BusinessDraft } from "@/lib/types/businesses";
 
 export function DraftsTable({ drafts, onDelete }: { drafts: BusinessDraft[]; onDelete: (id: string) => void }) {
   return (

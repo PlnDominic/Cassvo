@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import type { UserRow, UserCategory } from "@/components/users/types";
+import type { UserRow, UserCategory } from "@/lib/types/users";
 import { formatShortDate, formatRelative } from "@/lib/format";
 import { one } from "./util";
 

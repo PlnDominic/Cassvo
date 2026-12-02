@@ -8,8 +8,9 @@ import { ModerationSection } from "./moderation-section";
 import { NotificationsSection } from "./notifications-section";
 import { AdminManagementSection } from "./admin-management-section";
 import { SecuritySection } from "./security-section";
-import type { AdminUser } from "./admin-users-table";
-import type { SettingsSection, ActiveSession } from "./types";
+import type { AdminUser } from "@/lib/types/admins";
+import type { SettingsSection } from "./types";
+import type { ActiveSession } from "@/lib/types/admins";
 import type { PlatformSettings } from "@/lib/settings-schema";
 
 const SUBTITLES: Record<SettingsSection, string> = {

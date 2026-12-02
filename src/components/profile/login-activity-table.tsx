@@ -1,6 +1,6 @@
 import { Laptop } from "lucide-react";
 import { Badge } from "../ui/badge";
-import type { LoginActivityRow } from "./types";
+import type { LoginActivityRow } from "@/lib/types/admins";
 
 export function LoginActivityTable({ rows }: { rows: LoginActivityRow[] }) {
   return (

@@ -8,7 +8,7 @@ import { BusinessesToolbar } from "./businesses-toolbar";
 import { BusinessesTable } from "./businesses-table";
 import { deleteBusiness, deleteBusinesses } from "@/lib/actions/businesses";
 import type { ActionResult } from "@/lib/action-result";
-import type { Business, BusinessStatus } from "./types";
+import type { Business, BusinessStatus } from "@/lib/types/businesses";
 
 const MAX_FEATURED = 2;
 const ALL_CATEGORIES = "All Categories";

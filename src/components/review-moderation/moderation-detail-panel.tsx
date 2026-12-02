@@ -2,7 +2,7 @@ import { Check, Loader2, TriangleAlert, X } from "lucide-react";
 import { Avatar } from "../dashboard/avatar";
 import { StarRating } from "../ui/star-rating";
 import { FLAG_CONFIG } from "./review-flag-badges";
-import type { ModerationReview } from "./types";
+import type { ModerationReview } from "@/lib/types/review-moderation";
 
 export function ModerationDetailPanel({
   review,

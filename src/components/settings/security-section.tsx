@@ -15,7 +15,7 @@ import {
   PASSWORD_POLICY_LABELS,
   type SecuritySettings,
 } from "@/lib/settings-schema";
-import type { ActiveSession } from "./types";
+import type { ActiveSession } from "@/lib/types/admins";
 
 type AuthKey = keyof SecuritySettings["authentication"];
 type PolicyKey = keyof SecuritySettings["passwordPolicy"];
